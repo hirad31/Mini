@@ -147,6 +147,17 @@ If you use **Windows Command Prompt (cmd.exe)**, the colors in the output may no
 
 For the best experience, use a modern terminal emulator that supports ANSI color codes.
 
+### Linux
+
+The Linux version may not behave the same as the Windows version.  
+On Linux, you can run Mini with:
+
+```bash
+./mini_linux
+```
+
+I tested it on Linux Mint; it may also work on your operating system.
+
 ---
 
 ## Project Goals
@@ -309,6 +320,17 @@ Mini عمداً از پیچیدگی‌های غیرضروری پرهیز می‌
 **لطفاً توجه کنید:** رنگ‌ها ممکن است در **PowerShell** هم به‌درستی نمایش داده نشوند.
 
 برای بهترین تجربه، از یک ترمینال مدرن استفاده کنید که از کدهای رنگ ANSI پشتیبانی می‌کند.
+
+### لینوکس
+
+نسخه لینوکس ممکن است مانند نسخه ویندوز نباشد.  
+در لینوکس می‌توانید برنامه را با دستور زیر اجرا کنید:
+
+```bash
+./mini_linux
+```
+
+من آن را روی Linux Mint تست کرده‌ام؛ ممکن است روی سیستم‌عامل شما هم اجرا شود.
 
 ---
 
