@@ -1,0 +1,37 @@
+// Collections - Mini Language v4.1.0
+
+// Arrays
+println("=== Arrays ===")
+let numbers = [10, 20, 30, 40, 50]
+println("Array: " + str(numbers))
+println("Length: " + str(len(numbers)))
+println("First: " + str(numbers[0]))
+println("Last: " + str(numbers[len(numbers) - 1]))
+
+// Array operations
+push numbers 60
+println("After push 60: " + str(numbers))
+pop numbers
+println("After pop: " + str(numbers))
+array_sort numbers
+println("After sort: " + str(numbers))
+array_reverse numbers
+println("After reverse: " + str(numbers))
+
+// String arrays
+println("\n=== String Arrays ===")
+let names = ["Alice", "Bob", "Charlie"]
+foreach name in names
+    println("  Hello, " + name + "!")
+endforeach
+
+// Dictionary operations
+println("\n=== Dictionaries ===")
+dict_set person name "Alice"
+dict_set person age "30"
+dict_set person city "NYC"
+
+println("Name: " + str(dict_get person name))
+println("Age: " + str(dict_get person age))
+println("City: " + str(dict_get person city))
+println("Size: " + str(dict_size person))

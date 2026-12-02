@@ -1,0 +1,213 @@
+═══════════════════════════════════════════════════════════════════════════
+                          MINI LANGUAGE HELP
+═══════════════════════════════════════════════════════════════════════════
+
+BASIC COMMANDS
+───────────────────────────────────────────────────────────────────────────
+  print [text|var]       - Print without newline
+  println [text|var]     - Print with newline
+  println a, b, c        - Print multiple values, comma-separated
+                           (e.g. println "Sum:", x + y  ->  Sum: 15)
+  input [prompt]         - Get user input (auto-detects type)
+  input_int [prompt]     - Get integer input
+  input_str [prompt]     - Get string input
+  input_bool [prompt]    - Get boolean input
+  input_char [prompt]    - Get character input
+  clear                  - Clear screen
+  help                   - Show this help
+  exit                   - Exit the program
+
+VARIABLES & TYPES
+───────────────────────────────────────────────────────────────────────────
+  var = value            - Set variable (auto-type)
+  let var = value        - Declare variable
+  const var = value      - Constant variable
+  var += value           - Add to variable
+  var -= value           - Subtract from variable
+  var *= value           - Multiply variable
+  var /= value           - Divide variable
+  inc var                - Increment by 1
+  dec var                - Decrement by 1
+  delete var             - Delete variable
+  vars                   - List all variables
+  type var / typeof var  - Show variable type
+  clear_vars             - Clear all variables
+  wait ms                - Wait/sleep for milliseconds
+
+DATA TYPES
+───────────────────────────────────────────────────────────────────────────
+  int    - Integer numbers (e.g., 42, -10, 0)
+  float  - Floating point numbers (e.g., 3.14, -2.5)
+  string - Text strings (e.g., "Hello")
+  bool   - Boolean values (true/false)
+  array  - Lists of values (e.g., [1, 2, 3])
+
+CONTROL FLOW
+───────────────────────────────────────────────────────────────────────────
+  if condition ... endif       - If statement
+  if condition ... else ... endif - If-else statement
+  if condition ... elif ... endif - If-elif-else chain
+  while condition ... endwhile - While loop
+  for var=start to end ... endfor - For loop
+  forstep var=start to end step ... endfor - For with step
+  repeat n times ... endrepeat - Repeat n times
+  break                        - Break out of loop
+  continue                     - Skip to next loop iteration
+
+FUNCTIONS
+───────────────────────────────────────────────────────────────────────────
+  func name(params) ... endfunc - Define function
+  return [value]                - Return int/float/bool/string/array
+  call name(args)               - Call function as a statement
+  x = call name(args)           - Call function as an expression
+  println call name(args)       - Call inside print/println too
+  call add(call add(2,3), 10)   - Calls can nest / be used as args
+  return call other()           - Return the result of another call
+  return n * call f(n-1)        - Calls can appear inside expressions
+  return x == 5                 - Return a boolean expression
+  return [1, 2, 3]              - Return an array
+
+STRING FUNCTIONS
+───────────────────────────────────────────────────────────────────────────
+  str_len var           - Get string length
+  str_substr var start len - Get substring
+  str_replace var from to - Replace substring
+  str_contains var sub  - Check if contains substring
+  str_find var sub      - Find substring position
+  str_trim var          - Remove whitespace
+  str_upper var         - Convert to uppercase
+  str_lower var         - Convert to lowercase
+  str_capitalize var    - Capitalize first letter
+  str_repeat var n      - Repeat string n times
+  str_split var delim   - Split string into array
+  str_join arr delim    - Join array into string
+  str_starts_with var prefix - Check if string starts with
+  str_ends_with var suffix   - Check if string ends with
+
+ARRAY FUNCTIONS
+───────────────────────────────────────────────────────────────────────────
+  arr = [1, 2, 3]        - Create array
+  arr[0] = value         - Set array element
+  println arr[0]         - Print an array element directly
+  push arr, value        - Add element to end (auto-detects int/float/string)
+  pop arr                - Remove last element (auto-detects int/float/string)
+  array_push arr value   - Add element to end
+  array_pop arr          - Remove last element
+  array_size arr         - Get array size
+  array_sort arr         - Sort array
+  array_reverse arr      - Reverse array
+  array_contains arr value - Check if value exists
+  array_clear arr        - Clear array
+  array_at arr index     - Get element at index
+
+DICTIONARY FUNCTIONS
+───────────────────────────────────────────────────────────────────────────
+  dict_set dict key value - Set a key to a value
+  dict_get dict key      - Get value for a key (-> dict_get)
+  dict_remove dict key   - Remove a key
+  dict_contains dict key - Check if key exists (-> dict_contains)
+  dict_keys dict         - List all keys (-> dict_keys array)
+  dict_size dict         - Number of keys (-> dict_size)
+  dict_clear dict        - Remove all keys
+
+MATH FUNCTIONS
+───────────────────────────────────────────────────────────────────────────
+  sin(x), cos(x), tan(x)     - Trig functions (radians)
+  sin_deg(x), cos_deg(x), tan_deg(x) - Trig functions (deg)
+  sqrt(x)                   - Square root
+  pow(x,y)                  - Power (x^y)
+  abs(x)                    - Absolute value
+  min(a,b), max(a,b)        - Min/Max of two values
+  clamp(x,min,max)          - Clamp value between min and max
+  gcd(a,b), lcm(a,b)        - GCD and LCM
+  factorial(n)              - Factorial (n!)
+  fibonacci(n)              - Fibonacci number
+  is_prime(n)               - Check if prime
+  lerp(a,b,t)               - Linear interpolation
+
+CONSTANTS
+───────────────────────────────────────────────────────────────────────────
+  PI                    - 3.14159... (read-only)
+  E                     - 2.71828... (read-only)
+  true, false           - Boolean literals
+
+RANDOM FUNCTIONS
+───────────────────────────────────────────────────────────────────────────
+  rand [max]            - Random number 0 to max-1
+  randrange [min] [max] - Random number min to max (inclusive)
+  rand_float [min] [max] - Random float between min and max
+  rand_str [length]     - Random string of given length
+  rand_choice [list]    - Random choice from comma-separated
+
+FILE OPERATIONS
+───────────────────────────────────────────────────────────────────────────
+  file_read filename    - Read file content
+  file_write filename content - Write file
+  file_append filename content - Append to file
+  file_exists filename  - Check if file exists
+  file_size filename    - Get file size
+  file_delete filename  - Delete file
+  file_copy src dst     - Copy file
+  file_move src dst     - Move file
+  file_list path        - List files in directory
+
+SYSTEM & DEBUGGING
+───────────────────────────────────────────────────────────────────────────
+  system cmd            - Run system command
+  debug on|off          - Enable/disable debug mode
+  trace on|off          - Enable/disable trace mode
+  quiet on|off          - Enable/disable quiet mode
+  warnings on|off       - Enable/disable warnings
+  color_output on|off   - Enable/disable colored output
+  sleep ms              - Sleep for milliseconds
+  beep [freq] [dur]     - Play beep sound
+  gotoxy x y            - Move cursor to position
+  color n               - Set console color
+  key                   - Get key press (non-blocking)
+  key_wait              - Wait for key press (blocking)
+  pause                 - Wait for any key press
+
+CONDITIONS
+───────────────────────────────────────────────────────────────────────────
+  ==  - Equal to                    !=  - Not equal to
+  <   - Less than                   >   - Greater than
+  <=  - Less than or equal to       >=  - Greater than or eq
+  &&  - Logical AND                 ||  - Logical OR
+  not  - Logical NOT                !   - Logical NOT (short)
+
+═══════════════════════════════════════════════════════════════════════════
+                              EXAMPLES
+═══════════════════════════════════════════════════════════════════════════
+
+  println "Hello, World!"
+  name = input "What's your name? "
+  println "Hello, " + name
+
+  for i=1 to 10
+    println i
+  endfor
+
+  target = randrange(1, 100)
+  guess = 0
+  while guess != target
+    guess = input "Guess a number: "
+    if guess < target
+      println "Too low!"
+    elif guess > target
+      println "Too high!"
+    else
+      println "Correct!"
+    endif
+  endwhile
+
+  arr = [1, 2, 3, 4, 5]
+  for i=0 to array_size(arr)-1
+    println arr[i]
+  endfor
+
+  arr = [1, 2, 3]
+  push arr, 4
+  pop arr
+  println "Array is now:", arr
+
+═══════════════════════════════════════════════════════════════════════════
