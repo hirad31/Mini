@@ -1,0 +1,49 @@
+// Math Functions Demo - Mini Language v4.1.0
+
+println("=== Math Functions ===")
+
+// Basic operations
+println("PI = " + str(PI))
+println("E = " + str(E))
+println("sqrt(144) = " + str(sqrt(144)))
+println("pow(2, 10) = " + str(pow(2, 10)))
+println("abs(-42) = " + str(abs(-42)))
+
+// Trigonometry
+println("\n=== Trigonometry ===")
+println("sin(0) = " + str(sin(0)))
+println("cos(0) = " + str(cos(0)))
+println("tan(45 deg) = " + str(tan_deg(45)))
+
+// Number theory
+println("\n=== Number Theory ===")
+println("factorial(10) = " + str(factorial(10)))
+println("fibonacci(10) = " + str(fibonacci(10)))
+println("is_prime(17) = " + str(is_prime(17)))
+println("is_prime(15) = " + str(is_prime(15)))
+
+// GCD and LCM
+println("\n=== GCD and LCM ===")
+println("gcd(12, 8) = " + str(gcd(12, 8)))
+println("lcm(12, 8) = " + str(lcm(12, 8)))
+
+// Rounding
+println("\n=== Rounding ===")
+println("floor(3.7) = " + str(floor(3.7)))
+println("ceil(3.2) = " + str(ceil(3.2)))
+println("round(3.5) = " + str(round(3.5)))
+
+// Clamping
+println("\n=== Clamping ===")
+println("clamp(15, 0, 10) = " + str(clamp(15, 0, 10)))
+println("clamp(-5, 0, 10) = " + str(clamp(-5, 0, 10)))
+println("clamp(5, 0, 10) = " + str(clamp(5, 0, 10)))
+
+// v4.1.0 new functions
+println("\n=== New in v4.1.0 ===")
+println("log(100) = " + str(log(100)))
+println("log2(256) = " + str(log2(256)))
+println("log10(1000) = " + str(log10(1000)))
+println("sign(-5) = " + str(sign(-5)))
+println("sign(0) = " + str(sign(0)))
+println("sign(5) = " + str(sign(5)))

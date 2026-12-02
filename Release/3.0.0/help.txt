@@ -1,0 +1,626 @@
+================================================================================
+                    MINI LANGUAGE v3.0.0 — COMPLETE REFERENCE
+================================================================================
+
+Mini Language is a modern, interpreted programming language designed for
+readability and ease of use. Version 3.0.0 is a complete rewrite with proper
+architecture: Lexer → Parser → AST → Tree-walking Evaluator.
+
+Author: Mini Language Team
+Copyright: 2026
+
+================================================================================
+                           TABLE OF CONTENTS
+================================================================================
+
+1. Getting Started
+2. Variables & Constants
+3. Data Types
+4. Operators
+5. Control Flow
+6. Functions
+7. Arrow Functions
+8. Classes & Inheritance
+9. Arrays
+10. Objects
+11. F-Strings (Formatted String Literals)
+12. Multi-Line Strings
+13. Error Handling (Try/Catch)
+14. Range Operator
+15. Spread Operator
+16. Optional Chaining
+17. Null Coalescing
+18. Switch/Case
+19. Built-in Functions
+20. Language Keywords
+21. Operator Precedence
+22. Examples
+
+================================================================================
+                        1. GETTING STARTED
+================================================================================
+
+Run a .mini file:
+    mini program.mini
+
+The interpreter reads the file, tokenizes it, parses it into an AST, and
+executes it using a tree-walking evaluator.
+
+================================================================================
+                    2. VARIABLES & CONSTANTS
+================================================================================
+
+Variables are declared with 'let' and can be reassigned:
+    let x = 10
+    x = 20          // OK
+
+Constants are declared with 'const' and cannot be reassigned:
+    const PI = 3.14159
+    PI = 3          // ERROR: Cannot reassign constant
+
+Variable names must start with a letter or underscore, followed by letters,
+digits, or underscores:
+    let myVar = 1
+    let _private = 2
+    let name123 = "valid"
+
+================================================================================
+                         3. DATA TYPES
+================================================================================
+
+Mini Language has 9 value types:
+
+Type        Example             Description
+----        -------             -----------
+number      42, 3.14, 1.5e10   All numbers are 64-bit floats
+string      "hello", 'world'   Text data with escape sequences
+boolean     true, false         Logical values
+null        null                Absence of value
+array       [1, 2, 3]          Ordered collection
+object      { key: value }      Key-value pairs
+function    (x) => x * 2       Callable code block
+class       class Foo { }       Object blueprint
+instance    new Foo()           Created from a class
+
+Strings support escape sequences:
+    \n      newline
+    \t      tab
+    \r      carriage return
+    \\      backslash
+    \"      double quote
+    '       single quote
+    \0      null character
+
+================================================================================
+                         4. OPERATORS
+================================================================================
+
+Arithmetic:
+    +       Addition (also string concatenation)
+    -       Subtraction
+    *       Multiplication
+    /       Division
+    %       Modulo
+    **      Power
+
+Comparison:
+    ==      Equal to
+    !=      Not equal to
+    <       Less than
+    >       Greater than
+    <=      Less than or equal
+    >=      Greater than or equal
+
+Logical:
+    &&      Logical AND
+    ||      Logical OR
+    !       Logical NOT
+
+Assignment:
+    =       Simple assignment
+    +=      Add and assign
+    -=      Subtract and assign
+    *=      Multiply and assign
+    /=      Divide and assign
+
+Special:
+    ??      Null coalescing (returns right side if left is null)
+    ?.      Optional chaining (safe property access)
+    ...     Spread operator (expand array/object)
+    ..      Range operator (create number range)
+    =>      Arrow function syntax
+    ? :     Ternary operator
+
+================================================================================
+                       5. CONTROL FLOW
+================================================================================
+
+If/Else:
+    if (x > 0) {
+        println("positive")
+    } else if (x == 0) {
+        println("zero")
+    } else {
+        println("negative")
+    }
+
+While Loop:
+    let i = 0
+    while (i < 10) {
+        println(i)
+        i = i + 1
+    }
+
+For Loop:
+    for (let i = 0; i < 10; i++) {
+        println(i)
+    }
+
+For-In Loop (iterates over arrays and ranges):
+    for (let x in [1, 2, 3]) {
+        println(x)
+    }
+
+    for (let i in 1..10) {
+        println(i)
+    }
+
+Break and Continue:
+    for (let i = 0; i < 100; i++) {
+        if (i == 10) break
+        if (i % 2 == 0) continue
+        println(i)
+    }
+
+================================================================================
+                         6. FUNCTIONS
+================================================================================
+
+Basic function:
+    func add(a, b) {
+        return a + b
+    }
+    println(add(2, 3))     // 5
+
+Functions with default parameters:
+    func greet(name = "World") {
+        return "Hello, " + name + "!"
+    }
+    println(greet())        // "Hello, World!"
+    println(greet("Alice")) // "Hello, Alice!"
+
+Named arguments:
+    func createUser(name, age, email) {
+        println(name + " is " + str(age))
+    }
+    createUser(name: "Alice", age: 30, email: "a@b.com")
+
+Closures (functions capture their environment):
+    func makeCounter() {
+        let count = 0
+        func increment() {
+            count = count + 1
+            return count
+        }
+        return increment
+    }
+    let counter = makeCounter()
+    println(counter())     // 1
+    println(counter())     // 2
+    println(counter())     // 3
+
+================================================================================
+                     7. ARROW FUNCTIONS
+================================================================================
+
+Single expression:
+    let double = (x) => x * 2
+    println(double(5))     // 10
+
+Multiple parameters:
+    let add = (a, b) => a + b
+    println(add(2, 3))     // 5
+
+Block body:
+    let greet = (name) => {
+        println("Hello, " + name)
+        return name
+    }
+
+Used as callbacks:
+    let numbers = [1, 2, 3, 4, 5]
+    // Arrow functions work with for-in loops
+
+================================================================================
+                    8. CLASSES & INHERITANCE
+================================================================================
+
+Basic class:
+    class Animal {
+        constructor(name) {
+            this.name = name
+        }
+
+        speak() {
+            return this.name + " makes a sound"
+        }
+    }
+
+    let a = new Animal("Cat")
+    println(a.speak())     // "Cat makes a sound"
+
+Inheritance:
+    class Dog extends Animal {
+        speak() {
+            return this.name + " barks"
+        }
+    }
+
+    let d = new Dog("Rex")
+    println(d.speak())     // "Rex barks"
+
+Super (call parent method):
+    class Puppy extends Dog {
+        speak() {
+            return super.speak() + " (puppy version)"
+        }
+    }
+
+================================================================================
+                           9. ARRAYS
+================================================================================
+
+Creating arrays:
+    let arr = [1, 2, 3, 4, 5]
+
+Accessing elements (0-indexed):
+    println(arr[0])        // 1
+    println(arr[4])        // 5
+
+Array length:
+    println(len(arr))      // 5
+
+Modifying arrays:
+    arr[0] = 10
+    println(arr[0])        // 10
+
+Iterating:
+    for (let x in arr) {
+        println(x)
+    }
+
+================================================================================
+                          10. OBJECTS
+================================================================================
+
+Creating objects:
+    let person = {
+        name: "Alice",
+        age: 30,
+        city: "NYC"
+    }
+
+Accessing properties:
+    println(person.name)   // "Alice"
+    println(person.age)    // 30
+
+Setting properties:
+    person.age = 31
+
+Spread operator (merge objects):
+    let updated = { ...person, email: "alice@example.com" }
+
+================================================================================
+                11. F-STRINGS (FORMATTED STRING LITERALS)
+================================================================================
+
+F-strings allow embedding expressions inside strings using { }:
+
+    let name = "World"
+    let msg = f"Hello, {name}!"
+    println(msg)           // "Hello, World!"
+
+Expressions inside f-strings:
+    let x = 10
+    let y = 20
+    println(f"{x} + {y} = {x + y}")  // "10 + 20 = 30"
+
+Function calls in f-strings:
+    let upper = str("hello")
+    println(f"Upper: {upper}")  // "Upper: hello"
+
+Nested f-strings:
+    let nested = f"Result: {f"value is {42}"}"
+
+================================================================================
+                   12. MULTI-LINE STRINGS
+================================================================================
+
+Triple-quoted strings preserve formatting:
+
+    let poem = """
+    Roses are red,
+    Violets are blue,
+    Mini is awesome,
+    And so are you.
+    """
+    println(poem)
+
+================================================================================
+                   13. ERROR HANDLING (TRY/CATCH)
+================================================================================
+
+Try/catch blocks catch runtime errors:
+
+    try {
+        let result = 10 / 0
+    } catch (e) {
+        println("Error: " + e)
+    }
+
+Throwing custom errors:
+    func divide(a, b) {
+        if (b == 0) {
+            throw "Division by zero"
+        }
+        return a / b
+    }
+
+    try {
+        let result = divide(10, 0)
+    } catch (e) {
+        println("Caught: " + e)  // "Caught: Division by zero"
+    }
+
+Error messages include line numbers and source context.
+
+================================================================================
+                      14. RANGE OPERATOR
+================================================================================
+
+Create sequences of numbers:
+
+    for (let i in 1..10) {
+        print(str(i) + " ")
+    }
+    // Output: 1 2 3 4 5 6 7 8 9 10
+
+Ranges are inclusive on both ends.
+
+================================================================================
+                     15. SPREAD OPERATOR
+================================================================================
+
+Expand arrays:
+    let a = [1, 2, 3]
+    let b = [...a, 4, 5]    // [1, 2, 3, 4, 5]
+
+Expand objects:
+    let person = { name: "Alice", age: 30 }
+    let updated = { ...person, city: "NYC" }
+
+================================================================================
+                   16. OPTIONAL CHAINING
+================================================================================
+
+Safe property access (returns null instead of error):
+
+    let user = null
+    let name = user?.name    // null (no error)
+
+    let person = { name: "Alice", address: { city: "NYC" } }
+    println(person?.name)           // "Alice"
+    println(person?.address?.city)  // "NYC"
+    println(person?.phone?.number)  // null
+
+================================================================================
+                    17. NULL COALESCING
+================================================================================
+
+Provide default values for null:
+
+    let config = null
+    let timeout = config ?? 30   // 30
+
+    let name = "Alice"
+    let display = name ?? "anonymous"  // "Alice"
+
+================================================================================
+                       18. SWITCH/CASE
+================================================================================
+
+    switch (day) {
+        case 1: println("Monday"); break
+        case 2: println("Tuesday"); break
+        case 3: println("Wednesday"); break
+        default: println("Other day")
+    }
+
+Cases fall through if no break:
+    switch (x) {
+        case 1:
+        case 2: println("one or two"); break
+        case 3: println("three"); break
+    }
+
+================================================================================
+                    19. BUILT-IN FUNCTIONS
+================================================================================
+
+Output:
+    print(...)         Print without newline
+    println(...)       Print with newline
+
+Type conversion:
+    str(x)             Convert to string
+    num(x)             Convert to number
+    int(x)             Convert to integer
+    float(x)           Convert to float
+    bool(x)            Convert to boolean
+
+Information:
+    type(x)            Returns type name as string
+    len(x)             Returns length of string or array
+
+String operations:
+    contains(s, sub)   Check if string contains substring
+
+Input:
+    input(prompt)      Read line from stdin
+
+Error handling:
+    error(msg)         Throw an error
+
+================================================================================
+                     20. LANGUAGE KEYWORDS
+================================================================================
+
+    let         Variable declaration
+    const       Constant declaration
+    func        Function declaration
+    return      Return from function
+    if          Conditional
+    else        Alternative branch
+    while       Loop
+    for         Loop
+    in          Iterate over range/array
+    class       Class declaration
+    extends     Inheritance
+    new         Create instance
+    this        Current instance reference
+    super       Parent class reference
+    try         Error handling
+    catch       Catch errors
+    throw       Throw error
+    break       Exit loop
+    continue    Skip iteration
+    switch      Multi-way branch
+    case        Switch case
+    default     Switch default
+    true        Boolean true
+    false       Boolean false
+    null        Null value
+
+================================================================================
+                    21. OPERATOR PRECEDENCE
+================================================================================
+
+From lowest to highest:
+
+1.  ??          Null coalescing
+2.  ||          Logical OR
+3.  &&          Logical AND
+4.  == != < > <= >=  Comparison
+5.  ..          Range
+6.  + -         Addition, subtraction
+7.  * / %       Multiplication, division, modulo
+8.  **          Power (right-associative)
+9.  ! - +       Unary operators
+10. ?. . [] ()  Member access, indexing, calls
+11. ...         Spread
+
+================================================================================
+                         22. EXAMPLES
+================================================================================
+
+--- Hello World ---
+println("Hello, World!")
+
+--- Fibonacci ---
+func fibonacci(n) {
+    if (n <= 1) return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+}
+
+for (let i = 0; i < 10; i++) {
+    println(f"fibonacci({i}) = {fibonacci(i)}")
+}
+
+--- Class Hierarchy ---
+class Shape {
+    constructor(color) { this.color = color }
+    describe() { return f"A {this.color} shape" }
+}
+
+class Circle extends Shape {
+    constructor(color, radius) {
+        super(color)
+        this.radius = radius
+    }
+    area() { return 3.14159 * this.radius * this.radius }
+    describe() { return f"A {this.color} circle (r={this.radius})" }
+}
+
+let c = new Circle("red", 5)
+println(c.describe())
+println(f"Area: {c.area()}")
+
+--- Array Manipulation ---
+let arr = [1, 2, 3, 4, 5]
+let doubled = []
+for (let x in arr) {
+    doubled = [...doubled, x * 2]
+}
+println(doubled)    // [2, 4, 6, 8, 10]
+
+--- Null Safety ---
+let user = null
+let name = user?.name ?? "anonymous"
+println(name)       // "anonymous"
+
+--- Error Handling ---
+try {
+    throw "Something went wrong"
+} catch (e) {
+    println("Caught: " + e)
+}
+
+--- Closure Counter ---
+func makeCounter(start = 0) {
+    let count = start
+    return {
+        increment: () => { count = count + 1; return count },
+        get: () => count
+    }
+}
+
+let counter = makeCounter(10)
+println(counter.increment())   // 11
+println(counter.increment())   // 12
+println(counter.get())         // 12
+
+--- F-String Formatting ---
+let name = "Mini"
+let version = 3.0
+println(f"Language: {name} v{version}")
+println(f"2 + 3 = {2 + 3}")
+
+--- Switch Statement ---
+let score = 85
+switch (true) {
+    case score >= 90: println("A"); break
+    case score >= 80: println("B"); break
+    case score >= 70: println("C"); break
+    default: println("F")
+}
+
+--- Ternary Operator ---
+let x = 5
+let result = x > 3 ? "big" : "small"
+println(result)     // "big"
+
+--- Range-based Loops ---
+for (let i in 1..5) {
+    print(str(i) + " ")
+}
+// Output: 1 2 3 4 5
+
+--- Spread in Arrays ---
+let fruits = ["apple", "banana"]
+let allFruits = [...fruits, "cherry", "date"]
+println(allFruits)  // ["apple", "banana", "cherry", "date"]
+
+--- Spread in Objects ---
+let defaults = { theme: "dark", lang: "en" }
+let userPrefs = { ...defaults, lang: "fr" }
+println(userPrefs)  // { theme: "dark", lang: "fr" }

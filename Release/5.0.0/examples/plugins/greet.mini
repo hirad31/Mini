@@ -1,0 +1,28 @@
++/mini-dev\+
+*$open$*
+0gcc0
+g++ :;: -Wall -Wextra :;:
+add :;: greet :;:
+!cpp!
+:;:
+#include <string>
+#include "message.h"
+
+static MiniPluginAPI* miniApi = nullptr;
+
+static void greet_command(const char* arguments) {
+    std::string name = arguments ? arguments : "friend";
+    if (name.size() >= 2 && ((name.front() == '"' && name.back() == '"') ||
+                             (name.front() == '\'' && name.back() == '\''))) {
+        name = name.substr(1, name.size() - 2);
+    }
+    miniApi->println((std::string("Hello, ") + name + MESSAGE_SUFFIX).c_str());
+}
+
+extern "C" MINI_PLUGIN_EXPORT void mini_plugin_init(MiniPluginAPI* api) {
+    miniApi = api;
+    api->register_command("greet", greet_command);
+}
+:;:
+?cpp?
+-/mini+dev\-

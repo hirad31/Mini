@@ -1,0 +1,23 @@
+// Variables and Types - Mini Language v4.0.0
+
+let name = "Alice"
+let age = 30
+let height = 5.6
+let isStudent = true
+
+println("Name: " + name)
+println("Age: " + str(age))
+println("Height: " + str(height))
+println("Student: " + str(isStudent))
+
+// Type checking
+println("Type of name: " + type(name))
+println("Type of age: " + type(age))
+println("Type of height: " + type(height))
+println("Type of isStudent: " + type(isStudent))
+
+// Shorthand assignments
+age += 5
+println("Age after +5: " + str(age))
+age -= 2
+println("Age after -2: " + str(age))

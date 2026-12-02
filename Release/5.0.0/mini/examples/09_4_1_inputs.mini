@@ -1,0 +1,17 @@
+# Mini 4.1.0 keyboard/mouse example
+while true
+    key_pressed "a"
+    if key_pressed
+        println "A is held"
+        sleep 100
+    endif
+
+    mouse_clicked "right"
+    if mouse_clicked
+        println "Right click"
+        sleep 100
+    endif
+
+    mouse_position
+    sleep 10
+endwhile
