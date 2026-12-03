@@ -1,8 +1,0 @@
-:;:
-This whole section is ignored.
-file_write "bad.txt" "This will not run"
-:;:
-println "Comments work"
-
-:;:inline ignored:;:
-println "Still running"
