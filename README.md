@@ -2,6 +2,36 @@
 
 [English](#english) | [فارسی](#فارسی)
 
+## Contents / فهرست
+
+**English**
+- [What's New in 5.0.0](#whats-new-in-500)
+- [Features](#features)
+- [Developer Mode & C++ Plugins](#developer-mode--c-plugins)
+- [Standalone Executables](#standalone-executables)
+- [Build Requirements](#build-requirements)
+- [Running Mini](#running-mini)
+- [Platform Notes](#platform-notes)
+- [Project Philosophy](#project-philosophy)
+- [Development Status](#development-status)
+- [Contributing](#contributing)
+- [Creators & Credits](#creators--credits)
+- [License](#license)
+
+**فارسی**
+- [ویژگی‌های جدید نسخه 5.0.0](#ویژگیهای-جدید-نسخه-500)
+- [ویژگی‌ها](#ویژگیها)
+- [Developer Mode و پلاگین‌های C++](#developer-mode-و-پلاگینهای-c)
+- [ساخت فایل اجرایی مستقل](#ساخت-فایل-اجرایی-مستقل)
+- [پیش‌نیازهای ساخت](#پیشنیازهای-ساخت)
+- [اجرای Mini](#اجرای-mini)
+- [نکات مربوط به سیستم‌عامل‌ها](#نکات-مربوط-به-سیستمعاملها)
+- [فلسفه Mini](#فلسفه-mini)
+- [وضعیت توسعه](#وضعیت-توسعه)
+- [مشارکت در توسعه](#مشارکت-در-توسعه)
+- [سازندگان و قدردانی](#سازندگان-و-قدردانی)
+- [مجوز](#مجوز)
+
 **A simple language. Powerful possibilities.**
 
 ---
@@ -284,6 +314,29 @@ The generated program extracts its embedded files into a temporary directory, ex
 
 ---
 
+## Quick Start
+
+### Linux
+
+```bash
+chmod +x build.sh
+./build.sh
+./build/mini --version
+./build/mini program.mini
+```
+
+### Windows
+
+```bat
+build.bat
+build\mini.exe --version
+build\mini.exe program.mini
+```
+
+For compiler requirements and cross-compilation instructions, see [Build Requirements](#build-requirements).
+
+---
+
 ## Build Requirements
 
 Building Mini from source requires:
@@ -484,6 +537,13 @@ Please open an issue before making large or incompatible changes.
 
 ---
 
+## Creators & Credits
+
+- **Project creator:** [hirad31](https://github.com/hirad31)
+- **AI development assistance:** [ChatGPT](https://chatgpt.com/) by OpenAI and [DeepSeek](https://www.deepseek.com/)
+
+ChatGPT and DeepSeek are acknowledged as AI tools that assisted during development. The project creator and maintainer is **hirad31**. These acknowledgements do not describe the AI tools as project owners or human maintainers.
+
 ## License
 
 Mini is distributed under the **MIT License**.
@@ -492,7 +552,7 @@ See the `LICENSE` file for details.
 
 ---
 
-Made with ❤️ in C++ by an Iranian developer 🇮🇷
+Made with ❤️ in C++ by [hirad31](https://github.com/hirad31) 🇮🇷
 
 ---
 
@@ -774,6 +834,29 @@ mini --compile game.mini game.exe
 
 ---
 
+## شروع سریع
+
+### لینوکس
+
+```bash
+chmod +x build.sh
+./build.sh
+./build/mini --version
+./build/mini program.mini
+```
+
+### ویندوز
+
+```bat
+build.bat
+build\mini.exe --version
+build\mini.exe program.mini
+```
+
+برای مشاهده پیش‌نیازهای کامپایل و راهنمای ساخت نسخه ویندوز از لینوکس، بخش [پیش‌نیازهای ساخت](#پیشنیازهای-ساخت) را ببینید.
+
+---
+
 ## پیش‌نیازهای ساخت
 
 برای کامپایل Mini از سورس کد به موارد زیر نیاز دارید:
@@ -974,6 +1057,13 @@ Mini همچنان در حال توسعه است.
 
 ---
 
+## سازندگان و قدردانی
+
+- **سازنده پروژه:** [hirad31](https://github.com/hirad31)
+- **ابزارهای هوش مصنوعیِ کمک‌کننده در توسعه:** [ChatGPT](https://chatgpt.com/) از OpenAI و [DeepSeek](https://www.deepseek.com/)
+
+از ChatGPT و DeepSeek به‌عنوان ابزارهای هوش مصنوعیِ کمک‌کننده در روند توسعه Mini قدردانی می‌شود. سازنده و نگه‌دارنده اصلی پروژه **hirad31** است. این بخش به معنی مالکیت پروژه یا نگه‌داری انسانی توسط ابزارهای هوش مصنوعی نیست.
+
 ## مجوز
 
 Mini تحت **MIT License** منتشر می‌شود.
@@ -982,4 +1072,4 @@ Mini تحت **MIT License** منتشر می‌شود.
 
 ---
 
-ساخته‌شده با ❤️ در C++ توسط یک توسعه‌دهنده ایرانی 🇮🇷
+ساخته‌شده با ❤️ در C++ توسط [hirad31](https://github.com/hirad31) 🇮🇷
