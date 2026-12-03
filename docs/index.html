@@ -1,312 +1,1044 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Mini 5.0.0 - A simple, beginner-friendly programming language written in C++.">
-<title>Mini Language 5.0.0</title>
-
-<style>
-:root {
-    --bg: #080d0a;
-    --panel: #111a14;
-    --green: #39e887;
-    --text: #e9f5ed;
-    --muted: #9aafa0;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    background:
-        radial-gradient(ellipse at top, #12341f 0%, var(--bg) 60%);
-    color: var(--text);
-    font-family: system-ui, sans-serif;
-    line-height: 1.7;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    background: #080d0aee;
-    border-bottom: 1px solid #ffffff15;
-    padding: 14px 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 5;
-    backdrop-filter: blur(12px);
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 900;
-    color: var(--green);
-}
-
-nav a {
-    color: var(--muted);
-    text-decoration: none;
-    margin-left: 18px;
-}
-
-nav a:hover {
-    color: var(--green);
-}
-
-.hero {
-    text-align: center;
-    padding: 100px 20px 70px;
-}
-
-.version {
-    display: inline-block;
-    border: 1px solid #39e88755;
-    color: var(--green);
-    border-radius: 30px;
-    padding: 5px 15px;
-}
-
-h1 {
-    font-size: clamp(45px, 8vw, 85px);
-    margin: 20px 0 0;
-    letter-spacing: -3px;
-}
-
-.hero h2 {
-    color: var(--green);
-    margin: 0;
-    font-size: 25px;
-}
-
-.hero p {
-    color: var(--muted);
-    max-width: 600px;
-    margin: 20px auto;
-}
-
-.buttons {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 30px;
-}
-
-.btn {
-    padding: 12px 24px;
-    border-radius: 9px;
-    text-decoration: none;
-    font-weight: bold;
-    background: var(--green);
-    color: #07140c;
-}
-
-.btn.secondary {
-    background: var(--panel);
-    border: 1px solid #ffffff25;
-    color: var(--text);
-}
-
-section {
-    max-width: 1050px;
-    margin: auto;
-    padding: 55px 22px;
-}
-
-h2.section-title {
-    color: var(--green);
-    font-size: 30px;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 16px;
-}
-
-.card {
-    background: var(--panel);
-    border: 1px solid #ffffff12;
-    padding: 22px;
-    border-radius: 15px;
-}
-
-.card h3 {
-    color: var(--green);
-    margin-top: 0;
-}
-
-.card p {
-    color: var(--muted);
-}
-
-pre {
-    overflow-x: auto;
-    background: #050907;
-    border: 1px solid #39e88733;
-    border-radius: 12px;
-    padding: 22px;
-    color: var(--green);
-    font-size: 15px;
-}
-
-a {
-    transition: 0.2s;
-}
-
-.lang {
-    background: #101b14;
-    border-radius: 15px;
-    padding: 28px;
-}
-
-footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 35px 15px;
-    border-top: 1px solid #ffffff15;
-}
-
-footer a {
-    color: var(--green);
-}
-
-@media(max-width:600px) {
-    header {
-        padding: 12px 5%;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09110d">
+  <meta name="description" content="Official Mini Language 5.0.0 documentation. Learn the syntax, build Mini, use C++ plugins, and get started in English or Persian.">
+  <meta name="keywords" content="Mini Language, Mini 5.0.0, programming language, C++, interpreter, Persian programming">
+  <meta property="og:title" content="Mini Language 5.0.0">
+  <meta property="og:description" content="A simple language. Powerful possibilities. Official bilingual documentation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hirad31.github.io/Mini/">
+  <title>Mini Language 5.0.0 — Official Documentation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080e0b;
+      --bg-soft: #0c1510;
+      --panel: #101c15;
+      --panel-2: #14231a;
+      --line: #203629;
+      --line-strong: #31523d;
+      --green: #53e58b;
+      --green-2: #a0ffc1;
+      --text: #e8f4eb;
+      --muted: #a1b5a7;
+      --subtle: #718779;
+      --code: #06100a;
+      --danger: #ff9a9a;
+      --warning: #f3d28a;
+      --shadow: 0 18px 60px #00000038;
+      --radius: 16px;
+      --header-height: 68px;
+      font-synthesis: none;
     }
-
-    nav a {
-        margin-left: 8px;
-        font-size: 13px;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(900px 500px at 65% -10%, #153e27 0%, transparent 65%),
+        linear-gradient(180deg, #0a130d, var(--bg) 430px);
+      color: var(--text);
+      font: 15px/1.75 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
+    a { color: var(--green-2); text-decoration: none; }
+    a:hover { color: #fff; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    code, pre, kbd, .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    code { color: var(--green-2); }
+    ::selection { background: #53e58b55; color: white; }
+    .skip-link {
+      position: fixed; top: -60px; left: 12px; z-index: 99;
+      padding: 8px 14px; background: var(--green); color: #06100a; border-radius: 8px;
+    }
+    .skip-link:focus { top: 10px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30; height: var(--header-height);
+      display: flex; align-items: center; gap: 18px; padding: 0 26px;
+      background: #09120deF; border-bottom: 1px solid #ffffff12;
+      backdrop-filter: blur(18px);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 205px; color: var(--text); }
+    .brand-mark {
+      display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
+      color: #06120a; background: linear-gradient(135deg, #9bffc0, #36d879);
+      font-size: 19px; font-weight: 950; box-shadow: 0 6px 22px #36d87935;
+    }
+    .brand-name { font-size: 17px; font-weight: 850; letter-spacing: -.4px; }
+    .brand-version { display: block; color: var(--subtle); font-size: 10px; font-weight: 650; letter-spacing: 1.4px; text-transform: uppercase; margin-top: -3px; }
+    .top-links { display: flex; align-items: center; gap: 17px; margin-left: auto; }
+    .top-links a { color: var(--muted); font-size: 13px; font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .icon-button, .lang-button, .github-button, .menu-button {
+      border: 1px solid var(--line); background: #122018; color: var(--text);
+      min-height: 38px; border-radius: 10px; padding: 7px 12px;
+      transition: .18s ease;
+    }
+    .icon-button:hover, .lang-button:hover, .menu-button:hover { border-color: var(--green); color: var(--green); }
+    .lang-button { font-weight: 800; min-width: 58px; }
+    .github-button {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--green);
+      color: #06120a; border-color: transparent; font-size: 13px; font-weight: 850;
+    }
+    .github-button:hover { color: #06120a; background: #9bffc0; transform: translateY(-1px); }
+    .menu-button { display: none; }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1500px; margin: auto; }
+    .sidebar {
+      position: sticky; top: var(--header-height); height: calc(100vh - var(--header-height));
+      overflow-y: auto; padding: 26px 18px 30px 24px; border-right: 1px solid #ffffff10;
+      scrollbar-width: thin; scrollbar-color: #31523d transparent;
+    }
+    .search-label { display: block; color: var(--subtle); font-size: 10px; font-weight: 850; letter-spacing: 1.6px; margin: 0 0 8px 8px; text-transform: uppercase; }
+    .search-box { position: relative; margin-bottom: 24px; }
+    .search-box input {
+      width: 100%; padding: 11px 36px 11px 12px; color: var(--text);
+      background: #0c1710; border: 1px solid var(--line); border-radius: 10px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--green); box-shadow: 0 0 0 3px #53e58b18; }
+    .search-symbol { position: absolute; right: 12px; top: 8px; color: var(--subtle); font-size: 17px; }
+    .nav-group { margin: 0 0 20px; }
+    .nav-heading { color: var(--subtle); font-size: 10px; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; padding: 0 9px; margin-bottom: 7px; }
+    .side-link {
+      display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 8px;
+      color: var(--muted); font-size: 13px; transition: .15s ease;
+    }
+    .side-link:hover { color: var(--text); background: #ffffff08; }
+    .side-link.active { color: var(--green-2); background: #53e58b12; box-shadow: inset 2px 0 var(--green); }
+    .side-link .nav-icon { width: 17px; text-align: center; opacity: .8; }
+    .sidebar-note {
+      border: 1px solid var(--line); border-radius: 12px; padding: 13px;
+      background: linear-gradient(145deg, #14261a, #0d1711); color: var(--muted); font-size: 12px;
+    }
+    .sidebar-note strong { display: block; color: var(--green-2); margin-bottom: 4px; }
+    main { min-width: 0; padding: 0 5.5% 90px; }
     .hero {
-        padding-top: 65px;
+      max-width: 1050px; margin: 0 auto; padding: 85px 20px 68px;
+      text-align: center; position: relative;
     }
-}
-</style>
+    .hero:before {
+      content: ""; position: absolute; width: 320px; height: 160px; border-radius: 50%;
+      left: 50%; top: 52px; transform: translateX(-50%); background: #36d87918;
+      filter: blur(55px); pointer-events: none;
+    }
+    .hero > * { position: relative; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; border: 1px solid #53e58b45;
+      background: #53e58b0d; color: var(--green-2); padding: 5px 13px;
+      border-radius: 40px; font-size: 11px; font-weight: 850; letter-spacing: 1.3px; text-transform: uppercase;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    h1 { margin: 18px 0 2px; font-size: clamp(70px, 11vw, 124px); letter-spacing: -7px; line-height: 1.12; font-weight: 950; }
+    .hero-tagline { color: var(--green); font-size: clamp(18px, 2.4vw, 27px); font-weight: 750; margin: 0 0 16px; }
+    .hero-description { color: var(--muted); font-size: 16px; max-width: 700px; margin: 0 auto; }
+    .hero-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pill { border: 1px solid var(--line); background: #0d1911; color: var(--muted); border-radius: 50px; padding: 5px 11px; font-size: 11px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 10px; padding: 11px 18px; font-size: 13px; font-weight: 850;
+      border: 1px solid var(--line); background: var(--panel); color: var(--text); transition: .18s ease;
+    }
+    .button:hover { border-color: var(--green); transform: translateY(-2px); color: var(--green-2); }
+    .button.primary { background: var(--green); color: #06120a; border-color: transparent; }
+    .button.primary:hover { background: #a0ffc1; color: #06120a; }
+    .button.small { padding: 7px 10px; font-size: 11px; }
+    .hero-terminal {
+      max-width: 630px; margin: 42px auto 0; text-align: left; border: 1px solid #31523d;
+      border-radius: 14px; overflow: hidden; background: #050b07; box-shadow: var(--shadow);
+    }
+    .terminal-bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; background: #101b14; border-bottom: 1px solid #ffffff10; }
+    .terminal-dot { width: 8px; height: 8px; border-radius: 50%; background: #42604c; }
+    .terminal-title { margin-left: auto; color: var(--subtle); font: 11px monospace; }
+    .terminal-code { padding: 20px 23px; font: 13px/1.9 "SFMono-Regular", Consolas, monospace; color: #d7eddd; }
+    .terminal-code .prompt { color: #7e9a87; }
+    .terminal-code .green { color: var(--green); }
+    .terminal-code .comment { color: #718779; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 850px; margin: 30px auto 0; }
+    .stat { border: 1px solid #ffffff12; background: #0d1711aa; border-radius: 12px; padding: 12px 8px; }
+    .stat strong { display: block; color: var(--green-2); font-size: 13px; }
+    .stat span { display: block; color: var(--subtle); font-size: 10px; margin-top: 2px; }
+    .doc-section { max-width: 1040px; margin: 0 auto; padding: 54px 0 16px; border-top: 1px solid #ffffff10; }
+    .section-kicker { color: var(--green); text-transform: uppercase; letter-spacing: 1.6px; font-size: 10px; font-weight: 900; }
+    h2 { margin: 5px 0 10px; font-size: clamp(25px, 3vw, 34px); line-height: 1.3; letter-spacing: -.8px; }
+    h3 { margin: 23px 0 8px; font-size: 18px; color: var(--green-2); }
+    h4 { margin: 16px 0 5px; font-size: 14px; color: var(--text); }
+    p { color: var(--muted); margin: 8px 0 14px; }
+    .lead { max-width: 780px; font-size: 15px; }
+    .grid-2, .grid-3, .feature-grid { display: grid; gap: 14px; margin: 20px 0; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3, .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      min-width: 0; background: linear-gradient(145deg, #142219, #0d1711);
+      border: 1px solid #ffffff12; border-radius: var(--radius); padding: 19px;
+    }
+    .card-icon { font-size: 22px; margin-bottom: 6px; }
+    .card h3 { margin: 3px 0 6px; font-size: 16px; }
+    .card p { font-size: 13px; margin: 0; }
+    .callout {
+      display: flex; gap: 12px; align-items: flex-start; margin: 18px 0;
+      border: 1px solid #53e58b35; border-left: 3px solid var(--green);
+      border-radius: 11px; background: #53e58b0b; padding: 14px 16px;
+    }
+    .callout.warning { border-color: #f3d28a45; border-left-color: var(--warning); background: #f3d28a0a; }
+    .callout.danger { border-color: #ff9a9a45; border-left-color: var(--danger); background: #ff9a9a0a; }
+    .callout p { margin: 0; font-size: 13px; }
+    .callout-icon { font-size: 17px; }
+    .codebox {
+      position: relative; margin: 13px 0 20px; border: 1px solid #294533; border-radius: 12px;
+      background: var(--code); overflow: hidden;
+    }
+    .code-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; background: #101b14; border-bottom: 1px solid #ffffff10; color: var(--subtle); font-size: 10px; }
+    .code-head .language { text-transform: uppercase; letter-spacing: 1.2px; font-weight: 900; }
+    .copy-button { border: 1px solid #294533; background: #14251a; color: var(--muted); border-radius: 7px; padding: 4px 9px; font-size: 10px; }
+    .copy-button:hover { color: var(--green-2); border-color: var(--green); }
+    pre { margin: 0; padding: 16px 18px; overflow-x: auto; color: #dcefe1; font: 12.5px/1.75 "SFMono-Regular", Consolas, monospace; tab-size: 4; }
+    pre code { color: inherit; white-space: pre; }
+    .inline-code { background: #53e58b12; border: 1px solid #53e58b22; padding: 1px 5px; border-radius: 5px; color: var(--green-2); font: .9em monospace; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 15px 0; }
+    table { width: 100%; border-collapse: collapse; min-width: 460px; font-size: 12px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #ffffff10; }
+    th { color: var(--green-2); background: #142219; font-size: 11px; }
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .tag { border: 1px solid var(--line); background: #0c1710; border-radius: 7px; padding: 4px 8px; color: var(--green-2); font: 11px monospace; }
+    .step-list { counter-reset: step; display: grid; gap: 11px; margin: 18px 0; }
+    .step { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; padding: 13px; background: #101c15; border: 1px solid #ffffff10; border-radius: 11px; }
+    .step:before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #53e58b18; color: var(--green); font-weight: 900; font-size: 12px; }
+    .step p { margin: 2px 0 0; font-size: 13px; }
+    details { border: 1px solid var(--line); border-radius: 11px; background: #0d1711; margin: 9px 0; padding: 12px 15px; }
+    summary { cursor: pointer; color: var(--text); font-weight: 750; font-size: 13px; }
+    details p { font-size: 13px; margin-bottom: 0; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 9px; margin: 16px 0; }
+    .footer {
+      max-width: 1040px; margin: 70px auto 0; padding: 30px 0 20px; border-top: 1px solid #ffffff15;
+      text-align: center; color: var(--subtle); font-size: 12px;
+    }
+    .footer strong { color: var(--green-2); }
+    .back-top { position: fixed; bottom: 20px; right: 20px; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--green); color: #06120a; font-size: 19px; font-weight: 900; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .2s; }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+    .empty-search { display: none; padding: 12px; color: var(--muted); font-size: 12px; }
+    .fa { display: none; }
+    body[data-lang="fa"] .en { display: none !important; }
+    body[data-lang="fa"] .fa { display: inline; }
+    body[data-lang="fa"] .fa-block { display: block; }
+    body[data-lang="en"] .fa-block { display: none; }
+    .fa-block { display: none; }
+    body[data-lang="fa"] main { direction: rtl; }
+    body[data-lang="fa"] .sidebar { direction: rtl; border-right: 0; border-left: 1px solid #ffffff10; }
+    body[data-lang="fa"] .side-link { text-align: right; }
+    body[data-lang="fa"] .nav-group { text-align: right; }
+    body[data-lang="fa"] .search-symbol { right: auto; left: 12px; }
+    body[data-lang="fa"] .search-box input { padding: 11px 12px 11px 36px; direction: rtl; }
+    body[data-lang="fa"] h1 { letter-spacing: -2px; }
+    body[data-lang="fa"] .callout { border-left: 1px solid #53e58b35; border-right: 3px solid var(--green); }
+    body[data-lang="fa"] .callout.warning { border-right-color: var(--warning); }
+    body[data-lang="fa"] .callout.danger { border-right-color: var(--danger); }
+    body[data-lang="fa"] .search-label { margin: 0 8px 8px 0; }
+    body[data-lang="fa"] .step { text-align: right; }
+    body[data-lang="fa"] th, body[data-lang="fa"] td { text-align: right; }
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 225px minmax(0, 1fr); }
+      main { padding: 0 4% 70px; }
+      .top-links { display: none; }
+      .brand { min-width: 170px; }
+      .feature-grid, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .topbar { padding: 0 14px; gap: 9px; }
+      .brand { min-width: 0; margin-right: auto; }
+      .brand-version { display: none; }
+      .menu-button { display: inline-block; }
+      .github-button .github-text { display: none; }
+      .layout { display: block; }
+      .sidebar {
+        position: fixed; top: var(--header-height); left: 0; z-index: 25; width: 285px;
+        height: calc(100vh - var(--header-height)); background: #0b150f;
+        transform: translateX(-105%); transition: transform .22s ease; box-shadow: var(--shadow);
+      }
+      body.nav-open .sidebar { transform: translateX(0); }
+      body[data-lang="fa"] .sidebar { left: auto; right: 0; transform: translateX(105%); }
+      body[data-lang="fa"].nav-open .sidebar { transform: translateX(0); }
+      main { padding: 0 20px 60px; }
+      .hero { padding: 62px 0 48px; }
+      h1 { letter-spacing: -4px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .doc-section { padding-top: 42px; }
+      .grid-2, .grid-3, .feature-grid { grid-template-columns: 1fr; }
+      .top-actions { margin-left: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
+<body data-lang="en">
+  <a class="skip-link" href="#content"><span class="en">Skip to content</span><span class="fa">رفتن به محتوای اصلی</span></a>
 
-<body>
-
-<header>
-    <div class="logo">Mini</div>
-    <nav>
-        <a href="#features">Features</a>
-        <a href="#example">Example</a>
-        <a href="#persian">فارسی</a>
+  <header class="topbar">
+    <button class="menu-button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="#home" aria-label="Mini home">
+      <span class="brand-mark">M</span>
+      <span><span class="brand-name">Mini</span><span class="brand-version">Language 5.0.0</span></span>
+    </a>
+    <nav class="top-links" aria-label="Main links">
+      <a href="#quickstart"><span class="en">Get started</span><span class="fa">شروع سریع</span></a>
+      <a href="#language"><span class="en">Language</span><span class="fa">زبان</span></a>
+      <a href="#plugins"><span class="en">Plugins</span><span class="fa">پلاگین‌ها</span></a>
+      <a href="#build"><span class="en">Build</span><span class="fa">ساخت</span></a>
+      <a href="#faq"><span class="en">FAQ</span><span class="fa">پرسش‌ها</span></a>
     </nav>
-</header>
-
-<main>
-<section class="hero" id="home">
-    <span class="version">Version 5.0.0</span>
-
-    <h1>Mini</h1>
-    <h2>A simple language. Powerful possibilities.</h2>
-
-    <p>
-        A lightweight, beginner-friendly interpreted
-        programming language written in C++.
-    </p>
-
-    <div class="buttons">
-        <a class="btn"
-           href="https://github.com/hirad31/Mini">
-           View on GitHub
-        </a>
-
-        <a class="btn secondary"
-           href="https://github.com/hirad31/Mini/blob/main/README.md">
-           Documentation
-        </a>
+    <div class="top-actions">
+      <button class="lang-button" id="langToggle" type="button" aria-label="Switch language">FA</button>
+      <a class="github-button" href="https://github.com/hirad31/Mini" target="_blank" rel="noopener">
+        <span aria-hidden="true">⌘</span><span class="github-text">GitHub</span>
+      </a>
     </div>
-</section>
+  </header>
 
-<section id="features">
-    <h2 class="section-title">Why Mini?</h2>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <label class="search-label" for="docSearch"><span class="en">Search documentation</span><span class="fa">جست‌وجو در مستندات</span></label>
+      <div class="search-box">
+        <input id="docSearch" type="search" placeholder="Search sections..." autocomplete="off">
+        <span class="search-symbol">⌕</span>
+      </div>
+      <div class="nav-group">
+        <div class="nav-heading"><span class="en">Introduction</span><span class="fa">معرفی</span></div>
+        <a class="side-link active" href="#overview" data-section="overview"><span class="nav-icon">◈</span><span class="en">Overview</span><span class="fa">نمای کلی</span></a>
+        <a class="side-link" href="#whats-new" data-section="whats-new"><span class="nav-icon">✦</span><span class="en">What's new in 5.0</span><span class="fa">تغییرات 5.0</span></a>
+        <a class="side-link" href="#quickstart" data-section="quickstart"><span class="nav-icon">▶</span><span class="en">Quick start</span><span class="fa">شروع سریع</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-heading"><span class="en">Language guide</span><span class="fa">راهنمای زبان</span></div>
+        <a class="side-link" href="#syntax" data-section="syntax"><span class="nav-icon">⌘</span><span class="en">Basic syntax</span><span class="fa">دستورهای پایه</span></a>
+        <a class="side-link" href="#control-flow" data-section="control-flow"><span class="nav-icon">↻</span><span class="en">Conditions & loops</span><span class="fa">شرط و حلقه</span></a>
+        <a class="side-link" href="#functions" data-section="functions"><span class="nav-icon">ƒ</span><span class="en">Functions</span><span class="fa">توابع</span></a>
+        <a class="side-link" href="#data" data-section="data"><span class="nav-icon">▦</span><span class="en">Data & collections</span><span class="fa">داده و مجموعه‌ها</span></a>
+        <a class="side-link" href="#modern" data-section="modern"><span class="nav-icon">✧</span><span class="en">Modern features</span><span class="fa">قابلیت‌های مدرن</span></a>
+        <a class="side-link" href="#builtins" data-section="builtins"><span class="nav-icon">⌁</span><span class="en">Built-in functions</span><span class="fa">توابع داخلی</span></a>
+        <a class="side-link" href="#cli" data-section="cli"><span class="nav-icon">▣</span><span class="en">CLI & REPL</span><span class="fa">خط فرمان و REPL</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-heading"><span class="en">Advanced</span><span class="fa">پیشرفته</span></div>
+        <a class="side-link" href="#plugins" data-section="plugins"><span class="nav-icon">⧉</span><span class="en">C++ plugins</span><span class="fa">پلاگین C++</span></a>
+        <a class="side-link" href="#plugin-api" data-section="plugin-api"><span class="nav-icon">⌬</span><span class="en">Plugin API</span><span class="fa">رابط پلاگین</span></a>
+        <a class="side-link" href="#standalone" data-section="standalone"><span class="nav-icon">▤</span><span class="en">Standalone EXE</span><span class="fa">فایل اجرایی مستقل</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-heading"><span class="en">Build & community</span><span class="fa">ساخت و جامعه</span></div>
+        <a class="side-link" href="#build" data-section="build"><span class="nav-icon">⚙</span><span class="en">Build from source</span><span class="fa">کامپایل از سورس</span></a>
+        <a class="side-link" href="#examples" data-section="examples"><span class="nav-icon">▧</span><span class="en">Examples & tests</span><span class="fa">مثال و تست‌ها</span></a>
+        <a class="side-link" href="#security" data-section="security"><span class="nav-icon">♢</span><span class="en">Platform & security</span><span class="fa">سازگاری و امنیت</span></a>
+        <a class="side-link" href="#contribute" data-section="contribute"><span class="nav-icon">♥</span><span class="en">Contribute</span><span class="fa">مشارکت</span></a>
+        <a class="side-link" href="#faq" data-section="faq"><span class="nav-icon">?</span><span class="en">FAQ</span><span class="fa">پرسش‌های متداول</span></a>
+      </div>
+      <div class="sidebar-note">
+        <strong><span class="en">Mini 5.0.0</span><span class="fa">مینی 5.0.0</span></strong>
+        <span class="en">A community project built with C++.</span>
+        <span class="fa">یک پروژه متن‌باز ساخته‌شده با C++.</span>
+        <div style="margin-top:8px"><a href="https://github.com/hirad31/Mini" target="_blank" rel="noopener">github.com/hirad31/Mini ↗</a></div>
+      </div>
+      <div class="empty-search" id="emptySearch"><span class="en">No matching sections.</span><span class="fa">بخشی پیدا نشد.</span></div>
+    </aside>
 
-    <div class="features">
-        <div class="card">
-            <h3>Easy to Learn</h3>
-            <p>Simple syntax designed for beginners.</p>
+    <main id="content">
+      <section class="hero" id="home">
+        <span class="eyebrow"><span class="status-dot"></span><span class="en">Official documentation · Version 5.0.0</span><span class="fa">مستندات رسمی · نسخه 5.0.0</span></span>
+        <h1>Mini<span style="color:var(--green)">.</span></h1>
+        <div class="hero-tagline"><span class="en">A simple language. Powerful possibilities.</span><span class="fa">زبانی ساده؛ با امکاناتی قدرتمند.</span></div>
+        <p class="hero-description">
+          <span class="en">A lightweight, command-oriented interpreted programming language written in C++. Learn the syntax, build the interpreter, and extend Mini with native C++ plugins.</span>
+          <span class="fa">یک زبان برنامه‌نویسی تفسیری، سبک و دستورمحور که با C++ نوشته شده است. دستورها را یاد بگیرید، مفسر را بسازید و با پلاگین‌های native مبتنی بر C++ آن را گسترش دهید.</span>
+        </p>
+        <div class="hero-meta">
+          <span class="pill">C++17</span><span class="pill">Windows</span><span class="pill">Linux</span><span class="pill">macOS</span><span class="pill">MIT License</span>
         </div>
-
-        <div class="card">
-            <h3>Powerful</h3>
-            <p>Functions, classes, arrays and more.</p>
+        <div class="hero-buttons">
+          <a class="button primary" href="#quickstart"><span class="en">Start learning →</span><span class="fa">شروع یادگیری ←</span></a>
+          <a class="button" href="https://github.com/hirad31/Mini" target="_blank" rel="noopener"><span class="en">View source on GitHub ↗</span><span class="fa">مشاهده سورس در گیت‌هاب ↗</span></a>
+          <a class="button" href="https://github.com/hirad31/Mini/tree/main/Release/5.0.0" target="_blank" rel="noopener"><span class="en">Version 5.0.0 files ↗</span><span class="fa">فایل‌های نسخه 5.0.0 ↗</span></a>
         </div>
-
-        <div class="card">
-            <h3>C++ Plugins</h3>
-            <p>Extend Mini with native C++ plugins.</p>
+        <div class="hero-terminal" aria-label="Mini code example">
+          <div class="terminal-bar"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-title">hello.mini</span></div>
+          <div class="terminal-code">
+            <span class="comment"># A tiny Mini program</span><br>
+            <span class="green">name</span> = "Mini"<br>
+            <span class="green">println</span> "Hello" name<br><br>
+            <span class="green">repeat</span> 3 times<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="green">println</span> "Welcome to Mini!"<br>
+            <span class="green">endrepeat</span><br><br>
+            <span class="prompt"># Output</span><br>
+            Hello Mini<br>
+            Welcome to Mini!<br>
+            Welcome to Mini!<br>
+            Welcome to Mini!
+          </div>
         </div>
-
-        <div class="card">
-            <h3>Cross Platform</h3>
-            <p>Build workflows for Windows, Linux and macOS.</p>
+        <div class="stats">
+          <div class="stat"><strong>C++17</strong><span><span class="en">Build standard</span><span class="fa">استاندارد ساخت</span></span></div>
+          <div class="stat"><strong>Native</strong><span><span class="en">C++ plugin system</span><span class="fa">سیستم پلاگین C++</span></span></div>
+          <div class="stat"><strong>3 OS</strong><span><span class="en">Build workflows</span><span class="fa">روش ساخت</span></span></div>
+          <div class="stat"><strong>MIT</strong><span><span class="en">Open-source license</span><span class="fa">مجوز متن‌باز</span></span></div>
         </div>
-    </div>
-</section>
+      </section>
 
-<section id="example">
-    <h2 class="section-title">Hello World</h2>
+      <section class="doc-section" id="overview">
+        <div class="section-kicker"><span class="en">01 · Introduction</span><span class="fa">۰۱ · معرفی</span></div>
+        <h2><span class="en">What is Mini?</span><span class="fa">Mini چیست؟</span></h2>
+        <p class="lead">
+          <span class="en">Mini is an interpreted language with variables, expressions, functions, arrays, dictionaries, control-flow blocks, console input/output, file operations, and an interactive REPL. Its syntax is designed to be approachable, while its runtime includes advanced language features and a native plugin workflow.</span>
+          <span class="fa">Mini یک زبان تفسیری است که متغیرها، عبارت‌ها، توابع، آرایه‌ها، دیکشنری‌ها، ساختارهای کنترلی، ورودی و خروجی کنسول، عملیات فایل و محیط تعاملی REPL دارد. دستورهای آن برای شروع ساده طراحی شده‌اند، اما امکانات پیشرفته و سیستم پلاگین native نیز دارد.</span>
+        </p>
+        <div class="feature-grid">
+          <article class="card"><div class="card-icon">⌁</div><h3><span class="en">Readable syntax</span><span class="fa">دستورهای خوانا</span></h3><p><span class="en">Write small programs using straightforward commands and clear control-flow blocks.</span><span class="fa">با دستورهای روشن و بلوک‌های کنترلی مشخص، برنامه‌های کوچک بنویسید.</span></p></article>
+          <article class="card"><div class="card-icon">ƒ</div><h3><span class="en">Rich language tools</span><span class="fa">امکانات زبانی متنوع</span></h3><p><span class="en">Functions, classes, collections, error handling, string tools, and more.</span><span class="fa">توابع، کلاس‌ها، مجموعه‌ها، مدیریت خطا، ابزارهای رشته‌ای و امکانات دیگر.</span></p></article>
+          <article class="card"><div class="card-icon">⧉</div><h3><span class="en">Extend with C++</span><span class="fa">گسترش با C++</span></h3><p><span class="en">Build native plugins and register additional commands through Plugin API v1.</span><span class="fa">پلاگین‌های native بسازید و از طریق Plugin API v1 دستورهای جدید ثبت کنید.</span></p></article>
+        </div>
+        <div class="callout"><span class="callout-icon">✦</span><p><span class="en"><strong>Project goal:</strong> Mini is not intended to replace C++, Python, or Java. It aims to be a fun, approachable language that can also be used for practical scripts and small projects.</span><span class="fa"><strong>هدف پروژه:</strong> Mini برای جایگزینی C++، Python یا Java ساخته نشده است. هدف آن زبانی سرگرم‌کننده و قابل‌فهم است که برای اسکریپت‌ها و پروژه‌های کوچک کاربرد واقعی داشته باشد.</span></p></div>
+      </section>
 
-    <div class="card">
-        <pre><code>name = "Mini"
+      <section class="doc-section" id="whats-new">
+        <div class="section-kicker"><span class="en">02 · Version highlights</span><span class="fa">۰۲ · تغییرات نسخه</span></div>
+        <h2><span class="en">What's new in Mini 5.0.0?</span><span class="fa">در Mini 5.0.0 چه چیزهایی جدید است؟</span></h2>
+        <p><span class="en">Version 5.0.0 focuses on reliable nested blocks, better terminal input, cleaner output parsing, and native C++ extensibility.</span><span class="fa">نسخه 5.0.0 روی پایداری بلوک‌های تو‌در‌تو، ورودی بهتر ترمینال، تجزیه دقیق‌تر خروجی و قابلیت توسعه با C++ تمرکز دارد.</span></p>
+        <div class="grid-2">
+          <div class="card"><h3>01 · <span class="en">Nested control flow</span><span class="fa">ساختارهای تو‌در‌تو</span></h3><p><span class="en">Improved matching for nested if, while, for, and repeat blocks. Both keyword-delimited and brace-delimited forms are supported.</span><span class="fa">تشخیص بهتر بلوک‌های تو‌در‌توی if، while، for و repeat. هم ساختارهای پایان‌دار و هم ساختارهای آکولادی پشتیبانی می‌شوند.</span></p></div>
+          <div class="card"><h3>02 · <span class="en">Input and waiting</span><span class="fa">ورودی و انتظار</span></h3><p><span class="en">Blocking keyboard waits can be used inside loops, conditions, and functions. POSIX terminal key polling is also supported.</span><span class="fa">انتظار برای کلید می‌تواند داخل حلقه‌ها، شرط‌ها و توابع استفاده شود. بررسی ورودی صفحه‌کلید در ترمینال‌های POSIX نیز پشتیبانی می‌شود.</span></p></div>
+          <div class="card"><h3>03 · <span class="en">Console output</span><span class="fa">خروجی کنسول</span></h3><p><span class="en">Quoted arguments and function-style print calls are handled more reliably. Inline colors from println reset safely.</span><span class="fa">آرگومان‌های نقل‌قول‌شده و فراخوانی تابعی print با اطمینان بیشتری پردازش می‌شوند. رنگ‌های درون‌خطی println نیز به‌درستی بازنشانی می‌شوند.</span></p></div>
+          <div class="card"><h3>04 · <span class="en">Native plugins</span><span class="fa">پلاگین‌های native</span></h3><p><span class="en">Developer Mode, devc, devp, add, .miniplugin binaries, .minih headers, and Plugin API v1.</span><span class="fa">حالت توسعه‌دهنده، دستورهای devc و devp و add، فایل‌های باینری miniplugin.، هدرهای minih. و Plugin API نسخه ۱.</span></p></div>
+        </div>
+      </section>
 
+      <section class="doc-section" id="quickstart">
+        <div class="section-kicker"><span class="en">03 · First steps</span><span class="fa">۰۳ · قدم‌های اول</span></div>
+        <h2><span class="en">Quick start</span><span class="fa">شروع سریع</span></h2>
+        <p><span class="en">You can run Mini either by opening its interactive console or by passing a source file to the executable.</span><span class="fa">برای اجرای Mini می‌توانید محیط تعاملی آن را باز کنید یا مسیر یک فایل منبع را به فایل اجرایی بدهید.</span></p>
+        <div class="step-list">
+          <div class="step"><div><strong><span class="en">Get the project</span><span class="fa">دریافت پروژه</span></strong><p><span class="en">Open the version 5.0.0 source directory in the repository. You can clone the repository or download its source from GitHub.</span><span class="fa">پوشه سورس نسخه 5.0.0 را در مخزن باز کنید. می‌توانید مخزن را clone کنید یا سورس را از گیت‌هاب دریافت کنید.</span></p></div></div>
+          <div class="step"><div><strong><span class="en">Build or obtain the executable</span><span class="fa">ساخت یا دریافت فایل اجرایی</span></strong><p><span class="en">Follow the platform build instructions below, or use a prebuilt executable if one is provided with the release.</span><span class="fa">دستورهای ساخت مربوط به سیستم‌عامل خود را در پایین دنبال کنید، یا در صورت انتشار فایل آماده، همان را دریافت کنید.</span></p></div></div>
+          <div class="step"><div><strong><span class="en">Create your first program</span><span class="fa">اولین برنامه خود را بسازید</span></strong><p><span class="en">Create a text file named hello.mini and write a few Mini commands in it.</span><span class="fa">یک فایل متنی با نام hello.mini بسازید و چند دستور Mini داخل آن بنویسید.</span></p></div></div>
+          <div class="step"><div><strong><span class="en">Run the program</span><span class="fa">برنامه را اجرا کنید</span></strong><p><span class="en">Run mini hello.mini from a terminal in the folder containing the executable and source file.</span><span class="fa">در ترمینالی که فایل اجرایی و فایل برنامه در دسترس هستند، دستور mini hello.mini را اجرا کنید.</span></p></div></div>
+        </div>
+        <div class="codebox"><div class="code-head"><span class="language">hello.mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>name = input "What is your name? "
 println "Hello" name
 
 repeat 3 times
-    println "Welcome!"
-endrepeat</code></pre>
-    </div>
-</section>
+    println "Welcome to Mini!"
+endrepeat</code></pre></div>
+        <div class="codebox"><div class="code-head"><span class="language">Terminal</span><button class="copy-button" type="button">Copy code</button></div><pre><code>mini hello.mini</code></pre></div>
+        <p><span class="en">To see the interactive prompt, run Mini without a source-file argument:</span><span class="fa">برای دیدن محیط تعاملی، Mini را بدون آرگومان فایل منبع اجرا کنید:</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Terminal</span><button class="copy-button" type="button">Copy code</button></div><pre><code>mini</code></pre></div>
+        <div class="callout warning"><span class="callout-icon">ⓘ</span><p><span class="en">The interactive REPL clears the terminal when it starts. Running a script, --help, or --version does not clear the terminal.</span><span class="fa">محیط تعاملی REPL هنگام شروع ترمینال را پاک می‌کند. اجرای فایل، دستور --help یا --version باعث پاک شدن ترمینال نمی‌شود.</span></p></div>
+      </section>
 
-<section id="persian" dir="rtl">
-    <div class="lang">
-        <h2 class="section-title">زبان برنامه‌نویسی Mini</h2>
+      <section class="doc-section" id="syntax">
+        <div class="section-kicker"><span class="en">04 · Language guide</span><span class="fa">۰۴ · راهنمای زبان</span></div>
+        <h2><span class="en">Basic syntax</span><span class="fa">دستورهای پایه</span></h2>
+        <h3><span class="en">Variables and constants</span><span class="fa">متغیرها و ثابت‌ها</span></h3>
+        <p><span class="en">Use let to declare a variable. Variables can be reassigned. Use const for a value that should not be reassigned.</span><span class="fa">برای تعریف متغیر از let استفاده کنید. مقدار متغیر قابل تغییر است. برای مقداری که نباید دوباره مقداردهی شود از const استفاده کنید.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let score = 10
+score = 20
 
-        <p>
-            Mini یک زبان برنامه‌نویسی تفسیری سبک و
-            مناسب مبتدیان است که با C++ ساخته شده است.
-        </p>
+const PI = 3.14159
 
-        <p>
-            هدف آن آسان کردن برنامه‌نویسی و فراهم کردن
-            امکاناتی برای ساخت اسکریپت، ابزار و برنامه‌های کوچک است.
-        </p>
+let playerName = "Alex"
+let isReady = true
 
-        <p>
-            این پروژه توسط یک توسعه‌دهنده ایرانی ساخته شده است. 🇮🇷
-        </p>
+println score
+println playerName</code></pre></div>
+        <p><span class="en">Variable names must begin with a letter or underscore. Shorthand assignments include +=, -=, *=, /=, ++, and --.</span><span class="fa">نام متغیر باید با حرف یا زیرخط شروع شود. عملگرهای کوتاه انتساب شامل +=، -=، *=، /=، ++ و -- هستند.</span></p>
+        <h3><span class="en">Output and input</span><span class="fa">خروجی و ورودی</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>print "This stays on the same line."
+println "This ends with a newline."
 
-        <a class="btn"
-           href="https://github.com/hirad31/Mini">
-           مشاهده پروژه در GitHub
-        </a>
-    </div>
-</section>
-</main>
+name = input "Your name: "
+age = input_int "Your age: "
 
-<footer>
-    Mini Language 5.0.0<br>
-    Made with ❤️ in C++ by an Iranian developer 🇮🇷
-    <br>
-    <a href="https://github.com/hirad31/Mini">
-        GitHub Repository
-    </a>
-</footer>
+println "Name:" name
+println "Age:" age</code></pre></div>
+        <p><span class="en">print writes without adding a newline. println writes a line. Mini also documents input_int, input_str, input_bool, and input_char for typed input.</span><span class="fa">دستور print بدون رفتن به خط بعدی چاپ می‌کند. println پس از چاپ به خط بعد می‌رود. توابع input_int، input_str، input_bool و input_char نیز برای ورودی نوع‌دار وجود دارند.</span></p>
+        <h3><span class="en">Comments and strings</span><span class="fa">توضیحات و رشته‌ها</span></h3>
+        <p><span class="en">Use the language's comment markers for Mini source comments. C++ inside a plugin uses normal C++ comments.</span><span class="fa">برای توضیحات در سورس Mini از نشانه‌های توضیح خود زبان استفاده کنید. کد C++ داخل پلاگین از توضیحات استاندارد C++ استفاده می‌کند.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>:;: This is a Mini comment :;:
 
+message = "Hello\nMini"
+println message
+
+poem = """
+Mini is simple,
+Mini is fun.
+"""
+println poem</code></pre></div>
+      </section>
+
+      <section class="doc-section" id="control-flow">
+        <div class="section-kicker"><span class="en">05 · Decisions & repetition</span><span class="fa">۰۵ · تصمیم‌گیری و تکرار</span></div>
+        <h2><span class="en">Conditions and loops</span><span class="fa">شرط‌ها و حلقه‌ها</span></h2>
+        <h3><span class="en">If / elif / else</span><span class="fa">شرط‌های if / elif / else</span></h3>
+        <p><span class="en">Conditions let your program choose which block to execute. Mini 5.0.0 supports keyword-delimited blocks and brace-delimited blocks.</span><span class="fa">شرط‌ها به برنامه اجازه می‌دهند بر اساس نتیجه یک عبارت، بلوک مناسب را اجرا کند. Mini 5.0.0 هم بلوک‌های دارای پایان‌دهنده و هم بلوک‌های آکولادی را پشتیبانی می‌کند.</span></p>
+        <div class="grid-2">
+          <div><h4><span class="en">Keyword-delimited form</span><span class="fa">ساختار پایان‌دار</span></h4><div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>x = 10
+
+if x > 5
+    println "Big"
+elif x == 5
+    println "Equal"
+else
+    println "Small"
+endif</code></pre></div></div>
+          <div><h4><span class="en">Brace-delimited form</span><span class="fa">ساختار آکولادی</span></h4><div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let x = 10
+
+if (x > 5) {
+    println("Big")
+} else {
+    println("Small")
+}</code></pre></div></div>
+        </div>
+        <h3><span class="en">While loop</span><span class="fa">حلقه while</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let i = 0
+
+while (i < 5) {
+    println(i)
+    i = i + 1
+}</code></pre></div>
+        <h3><span class="en">For and for-in loops</span><span class="fa">حلقه‌های for و for-in</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>for (let i = 0; i < 5; i++) {
+    println(i)
+}
+
+for (let item in [10, 20, 30]) {
+    println(item)
+}</code></pre></div>
+        <h3><span class="en">Repeat loop</span><span class="fa">حلقه repeat</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>repeat 3 times
+    println "Hello!"
+endrepeat</code></pre></div>
+        <h3><span class="en">Break, continue, and stop</span><span class="fa">دستورهای break، continue و stop</span></h3>
+        <p><span class="en">break exits a loop, continue skips to the next iteration, and stop ends the current Mini program execution cleanly. In 5.0.0, stop is respected by active loops.</span><span class="fa">دستور break از حلقه خارج می‌شود، continue اجرای تکرار فعلی را رد می‌کند و stop اجرای برنامه Mini را به‌شکل کنترل‌شده متوقف می‌کند. در نسخه 5.0.0 حلقه‌های فعال نیز stop را رعایت می‌کنند.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>for (let i = 0; i < 10; i++) {
+    if (i == 3) continue
+    if (i == 8) break
+    println(i)
+}</code></pre></div>
+        <div class="callout"><span class="callout-icon">↻</span><p><span class="en"><strong>Nested blocks:</strong> Mini 5.0.0 improves matching for nested if, while, for, and repeat blocks. A condition can be placed inside a loop, and loops can be nested inside other blocks.</span><span class="fa"><strong>بلوک‌های تو‌در‌تو:</strong> Mini 5.0.0 تشخیص بلوک‌های تو‌در‌توی if، while، for و repeat را بهبود داده است. می‌توان شرط را داخل حلقه و حلقه را داخل بلوک‌های دیگر قرار داد.</span></p></div>
+      </section>
+
+      <section class="doc-section" id="functions">
+        <div class="section-kicker"><span class="en">06 · Reusable code</span><span class="fa">۰۶ · کد قابل استفاده مجدد</span></div>
+        <h2><span class="en">Functions</span><span class="fa">توابع</span></h2>
+        <p><span class="en">Functions group reusable instructions. A function can accept parameters and return a value with return.</span><span class="fa">توابع، دستورهای قابل استفاده مجدد را در یک بخش جمع می‌کنند. تابع می‌تواند پارامتر دریافت کند و با return مقدار برگرداند.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>func greet(name) {
+    return "Hello, " + name
+}
+
+println(greet("Mini"))
+
+func add(a, b) {
+    return a + b
+}
+
+let result = add(5, 7)
+println(result)</code></pre></div>
+        <h3><span class="en">Default and named arguments</span><span class="fa">پارامترهای پیش‌فرض و نام‌دار</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>func welcome(name = "World") {
+    return "Hello, " + name
+}
+
+println(welcome())
+println(welcome("Mini"))
+
+func describe(name, age) {
+    println(name + " is " + str(age))
+}
+
+describe(name: "Alex", age: 20)</code></pre></div>
+        <h3><span class="en">Arrow functions</span><span class="fa">توابع پیکانی</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let double = (x) => x * 2
+let add = (a, b) => a + b
+
+println(double(5))
+println(add(3, 4))</code></pre></div>
+        <h3><span class="en">Classes and inheritance</span><span class="fa">کلاس‌ها و وراثت</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>class Animal {
+    constructor(name) {
+        this.name = name
+    }
+
+    speak() {
+        return this.name + " makes a sound"
+    }
+}
+
+class Dog extends Animal {
+    speak() {
+        return this.name + " barks"
+    }
+}
+
+let pet = new Dog("Rex")
+println(pet.speak())</code></pre></div>
+      </section>
+
+      <section class="doc-section" id="data">
+        <div class="section-kicker"><span class="en">07 · Working with data</span><span class="fa">۰۷ · کار با داده‌ها</span></div>
+        <h2><span class="en">Data types and collections</span><span class="fa">نوع داده‌ها و مجموعه‌ها</span></h2>
+        <p><span class="en">The v5.0.0 reference describes nine value types:</span><span class="fa">راهنمای نسخه 5.0.0 نه نوع داده را معرفی می‌کند:</span></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th><span class="en">Type</span><span class="fa">نوع</span></th><th><span class="en">Example</span><span class="fa">مثال</span></th><th><span class="en">Description</span><span class="fa">توضیح</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>number</code></td><td><code>42</code>, <code>3.14</code></td><td><span class="en">Numeric value</span><span class="fa">مقدار عددی</span></td></tr>
+            <tr><td><code>string</code></td><td><code>"Hello"</code></td><td><span class="en">Text</span><span class="fa">متن</span></td></tr>
+            <tr><td><code>boolean</code></td><td><code>true</code>, <code>false</code></td><td><span class="en">Logical value</span><span class="fa">مقدار منطقی</span></td></tr>
+            <tr><td><code>null</code></td><td><code>null</code></td><td><span class="en">No value</span><span class="fa">بدون مقدار</span></td></tr>
+            <tr><td><code>array</code></td><td><code>[1, 2, 3]</code></td><td><span class="en">Ordered collection</span><span class="fa">مجموعه مرتب</span></td></tr>
+            <tr><td><code>object</code></td><td><code>{ name: "Alex" }</code></td><td><span class="en">Properties</span><span class="fa">ویژگی‌ها</span></td></tr>
+            <tr><td><code>function</code></td><td><code>(x) =&gt; x * 2</code></td><td><span class="en">Callable code</span><span class="fa">کد قابل فراخوانی</span></td></tr>
+            <tr><td><code>class</code></td><td><code>class Animal { }</code></td><td><span class="en">Object blueprint</span><span class="fa">قالب ساخت شیء</span></td></tr>
+            <tr><td><code>instance</code></td><td><code>new Animal()</code></td><td><span class="en">Class instance</span><span class="fa">نمونه ساخته‌شده از کلاس</span></td></tr>
+          </tbody>
+        </table></div>
+        <h3><span class="en">Arrays</span><span class="fa">آرایه‌ها</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let numbers = [10, 20, 30]
+
+println(numbers[0])
+println(len(numbers))
+
+numbers[1] = 99
+push numbers 40
+
+println(numbers)</code></pre></div>
+        <p><span class="en">Array indexing starts at zero. The reference documents array_push, array_pop, array_size, array_sort, array_reverse, array_contains, array_clear, array_at, push, and pop.</span><span class="fa">شماره‌گذاری خانه‌های آرایه از صفر آغاز می‌شود. در راهنما دستورهای array_push، array_pop، array_size، array_sort، array_reverse، array_contains، array_clear، array_at و شکل‌های کوتاه push و pop معرفی شده‌اند.</span></p>
+        <h3><span class="en">Objects</span><span class="fa">آبجکت‌ها</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let player = {
+    name: "Alex",
+    score: 120,
+    level: 4
+}
+
+println(player.name)
+player.score = 150</code></pre></div>
+        <h3><span class="en">Dictionaries</span><span class="fa">دیکشنری‌ها</span></h3>
+        <p><span class="en">Dictionaries store key-value pairs. The documented commands include dict_set, dict_get, dict_remove, dict_contains, dict_keys, dict_size, and dict_clear.</span><span class="fa">دیکشنری‌ها داده‌ها را به شکل کلید و مقدار نگه می‌دارند. دستورهای مستندشده شامل dict_set، dict_get، dict_remove، dict_contains، dict_keys، dict_size و dict_clear هستند.</span></p>
+        <h3><span class="en">File operations</span><span class="fa">عملیات فایل</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>file_write "save.txt" "Hello from Mini"
+let savedText = file_read "save.txt"
+
+println savedText</code></pre></div>
+      </section>
+
+      <section class="doc-section" id="modern">
+        <div class="section-kicker"><span class="en">08 · Language features</span><span class="fa">۰۸ · قابلیت‌های زبان</span></div>
+        <h2><span class="en">Modern language features</span><span class="fa">قابلیت‌های مدرن زبان</span></h2>
+        <div class="grid-2">
+          <div class="card"><h3>F-Strings</h3><p><span class="en">Embed values and expressions inside formatted strings.</span><span class="fa">قرار دادن متغیرها و عبارت‌ها داخل رشته‌های قالب‌بندی‌شده.</span></p><div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let name = "Mini"
+let version = 5
+println(f"Welcome to {name} {version}")</code></pre></div></div>
+          <div class="card"><h3><span class="en">Null coalescing</span><span class="fa">جایگزینی مقدار null</span></h3><p><span class="en">Use ?? to provide a fallback when a value is null.</span><span class="fa">از ?? برای تعیین مقدار جایگزین هنگام null بودن مقدار استفاده کنید.</span></p><div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let config = null
+let timeout = config ?? 30
+println(timeout)</code></pre></div></div>
+          <div class="card"><h3><span class="en">Optional chaining</span><span class="fa">دسترسی زنجیره‌ای امن</span></h3><p><span class="en">Use ?. for safe access to a property that may not exist.</span><span class="fa">از ?. برای دسترسی امن به ویژگی‌ای استفاده کنید که ممکن است وجود نداشته باشد.</span></p><div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let user = null
+let name = user?.name
+println(name)</code></pre></div></div>
+          <div class="card"><h3><span class="en">Spread operator</span><span class="fa">عملگر گسترش</span></h3><p><span class="en">Expand array elements or object properties into another collection.</span><span class="fa">عناصر آرایه یا ویژگی‌های آبجکت را در مجموعه دیگری گسترش دهید.</span></p><div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let first = [1, 2, 3]
+let more = [...first, 4, 5]
+println(more)</code></pre></div></div>
+          <div class="card"><h3><span class="en">Range operator</span><span class="fa">عملگر بازه</span></h3><p><span class="en">Create an inclusive number range with two dots.</span><span class="fa">با دو نقطه یک بازه عددی شامل ابتدا و انتها بسازید.</span></p><div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>for (let n in 1..5) {
+    println(n)
+}</code></pre></div></div>
+          <div class="card"><h3><span class="en">Try / catch</span><span class="fa">مدیریت خطا با try / catch</span></h3><p><span class="en">Catch runtime errors and handle them in a controlled way.</span><span class="fa">خطاهای زمان اجرا را بگیرید و به‌شکل کنترل‌شده مدیریت کنید.</span></p><div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>try {
+    throw "Something went wrong"
+} catch (e) {
+    println("Error: " + e)
+}</code></pre></div></div>
+        </div>
+        <h3><span class="en">Switch / case</span><span class="fa">ساختار switch / case</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>let day = 2
+
+switch (day) {
+    case 1: println("Monday"); break
+    case 2: println("Tuesday"); break
+    case 3: println("Wednesday"); break
+    default: println("Another day")
+}</code></pre></div>
+        <h3><span class="en">Collection functions: map, filter, reduce, find</span><span class="fa">توابع مجموعه‌ای: map، filter، reduce و find</span></h3>
+        <p><span class="en">These operations apply a function to collection values. Their results are made available in variables such as map_result, filter_result, reduce_result, find_result, and find_index.</span><span class="fa">این عملیات یک تابع را روی عناصر مجموعه اجرا می‌کنند. نتیجه در متغیرهایی مانند map_result، filter_result، reduce_result، find_result و find_index قرار می‌گیرد.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>func double(x) { return x * 2 }
+func isEven(x) { return x % 2 == 0 }
+func add(total, x) { return total + x }
+
+let numbers = [1, 2, 3, 4, 5]
+
+map numbers double
+println(map_result)
+
+filter numbers isEven
+println(filter_result)
+
+reduce numbers add 0
+println(reduce_result)</code></pre></div>
+      </section>
+
+      <section class="doc-section" id="builtins">
+        <div class="section-kicker"><span class="en">09 · Standard library</span><span class="fa">۰۹ · کتابخانه داخلی</span></div>
+        <h2><span class="en">Built-in functions and commands</span><span class="fa">توابع و دستورهای داخلی</span></h2>
+        <p><span class="en">The v5.0.0 reference documents the following groups. This is a quick index; use Mini's built-in help for details on your installed build.</span><span class="fa">راهنمای نسخه 5.0.0 گروه‌های زیر را معرفی می‌کند. این فهرست برای مرور سریع است؛ برای جزئیات نسخه نصب‌شده از help داخلی Mini استفاده کنید.</span></p>
+        <h3><span class="en">Output and conversion</span><span class="fa">خروجی و تبدیل نوع</span></h3>
+        <div class="table-wrap"><table><thead><tr><th>Commands</th><th><span class="en">Purpose</span><span class="fa">کاربرد</span></th></tr></thead><tbody>
+          <tr><td><code>print</code>, <code>println</code></td><td><span class="en">Print text, with or without a newline.</span><span class="fa">چاپ متن با رفتن به خط بعدی یا بدون آن.</span></td></tr>
+          <tr><td><code>print_hex</code>, <code>print_bin</code>, <code>print_oct</code>, <code>print_float</code></td><td><span class="en">Print numbers in different formats.</span><span class="fa">چاپ عدد در قالب‌های مختلف.</span></td></tr>
+          <tr><td><code>str</code>, <code>num</code>, <code>int</code>, <code>float</code>, <code>bool</code></td><td><span class="en">Convert values between types.</span><span class="fa">تبدیل مقادیر میان نوع‌های مختلف.</span></td></tr>
+          <tr><td><code>type</code>, <code>len</code></td><td><span class="en">Inspect a value's type or length.</span><span class="fa">بررسی نوع یا طول مقدار.</span></td></tr>
+        </tbody></table></div>
+        <h3><span class="en">String operations</span><span class="fa">عملیات رشته‌ای</span></h3>
+        <div class="tag-list">
+          <span class="tag">str_len</span><span class="tag">str_substr</span><span class="tag">str_replace</span><span class="tag">str_contains</span><span class="tag">str_find</span><span class="tag">str_trim</span><span class="tag">str_upper</span><span class="tag">str_lower</span><span class="tag">str_capitalize</span><span class="tag">str_repeat</span><span class="tag">str_split</span><span class="tag">str_join</span><span class="tag">str_reverse</span><span class="tag">str_count</span><span class="tag">str_index_of</span>
+        </div>
+        <h3><span class="en">Input operations</span><span class="fa">عملیات ورودی</span></h3>
+        <div class="tag-list"><span class="tag">input</span><span class="tag">input_int</span><span class="tag">input_str</span><span class="tag">input_bool</span><span class="tag">input_char</span></div>
+        <h3><span class="en">Array operations</span><span class="fa">عملیات آرایه</span></h3>
+        <div class="tag-list"><span class="tag">array_push</span><span class="tag">array_pop</span><span class="tag">array_size</span><span class="tag">array_sort</span><span class="tag">array_reverse</span><span class="tag">array_contains</span><span class="tag">array_clear</span><span class="tag">array_at</span><span class="tag">push</span><span class="tag">pop</span></div>
+        <h3><span class="en">Dictionary operations</span><span class="fa">عملیات دیکشنری</span></h3>
+        <div class="tag-list"><span class="tag">dict_set</span><span class="tag">dict_get</span><span class="tag">dict_remove</span><span class="tag">dict_contains</span><span class="tag">dict_keys</span><span class="tag">dict_size</span><span class="tag">dict_clear</span></div>
+        <p><span class="en">Some command-style operations store their result in a named variable. Check the help text for the exact result variable and argument order.</span><span class="fa">برخی عملیات به‌شکل دستوری، نتیجه را در یک متغیر با نام مشخص ذخیره می‌کنند. برای نام دقیق متغیر نتیجه و ترتیب آرگومان‌ها، راهنمای داخلی را بررسی کنید.</span></p>
+      </section>
+
+      <section class="doc-section" id="cli">
+        <div class="section-kicker"><span class="en">10 · Terminal workflow</span><span class="fa">۱۰ · کار با ترمینال</span></div>
+        <h2><span class="en">Command line and interactive REPL</span><span class="fa">خط فرمان و محیط تعاملی REPL</span></h2>
+        <p><span class="en">Mini can run source files, open an interactive prompt, show help and version information, disable colors, or package a source file into a standalone executable.</span><span class="fa">Mini می‌تواند فایل منبع را اجرا کند، محیط تعاملی باز کند، راهنما و نسخه را نشان دهد، رنگ‌ها را غیرفعال کند یا فایل منبع را به یک فایل اجرایی مستقل تبدیل کند.</span></p>
+        <div class="table-wrap"><table><thead><tr><th><span class="en">Command</span><span class="fa">دستور</span></th><th><span class="en">Description</span><span class="fa">توضیح</span></th></tr></thead><tbody>
+          <tr><td><code>mini program.mini</code></td><td><span class="en">Run a source file.</span><span class="fa">اجرای فایل منبع.</span></td></tr>
+          <tr><td><code>mini</code></td><td><span class="en">Open the interactive REPL.</span><span class="fa">باز کردن محیط تعاملی REPL.</span></td></tr>
+          <tr><td><code>mini --help</code></td><td><span class="en">Show command-line help.</span><span class="fa">نمایش راهنمای خط فرمان.</span></td></tr>
+          <tr><td><code>mini --version</code></td><td><span class="en">Show version information.</span><span class="fa">نمایش اطلاعات نسخه.</span></td></tr>
+          <tr><td><code>mini --nocolor</code></td><td><span class="en">Disable ANSI color output.</span><span class="fa">غیرفعال کردن خروجی رنگی ANSI.</span></td></tr>
+          <tr><td><code>mini --compile app.mini app.exe</code></td><td><span class="en">Create a standalone executable.</span><span class="fa">ساخت فایل اجرایی مستقل.</span></td></tr>
+          <tr><td><code>mini devp plugin.mini</code></td><td><span class="en">Compile a plugin from an explicit path.</span><span class="fa">کامپایل پلاگین از مسیر مشخص.</span></td></tr>
+        </tbody></table></div>
+        <h3><span class="en">REPL commands</span><span class="fa">دستورهای محیط تعاملی</span></h3>
+        <div class="table-wrap"><table><thead><tr><th>Command</th><th><span class="en">Purpose</span><span class="fa">کاربرد</span></th></tr></thead><tbody>
+          <tr><td><code>help</code></td><td><span class="en">Show help.</span><span class="fa">نمایش راهنما.</span></td></tr>
+          <tr><td><code>clear</code> / <code>cls</code></td><td><span class="en">Clear the screen.</span><span class="fa">پاک کردن صفحه.</span></td></tr>
+          <tr><td><code>load filename</code></td><td><span class="en">Load and run a Mini file.</span><span class="fa">بارگذاری و اجرای فایل Mini.</span></td></tr>
+          <tr><td><code>vars</code></td><td><span class="en">List variables.</span><span class="fa">نمایش متغیرها.</span></td></tr>
+          <tr><td><code>type var</code></td><td><span class="en">Show a variable's type.</span><span class="fa">نمایش نوع متغیر.</span></td></tr>
+          <tr><td><code>delete var</code></td><td><span class="en">Delete a variable.</span><span class="fa">حذف متغیر.</span></td></tr>
+          <tr><td><code>inc var</code> / <code>dec var</code></td><td><span class="en">Increase or decrease a variable.</span><span class="fa">افزایش یا کاهش متغیر.</span></td></tr>
+          <tr><td><code>clear_vars</code></td><td><span class="en">Clear variables.</span><span class="fa">پاک کردن متغیرها.</span></td></tr>
+          <tr><td><code>version</code></td><td><span class="en">Show version information.</span><span class="fa">نمایش نسخه.</span></td></tr>
+          <tr><td><code>cd path</code> / <code>pwd</code></td><td><span class="en">Change or display the current directory.</span><span class="fa">تغییر یا نمایش پوشه فعلی.</span></td></tr>
+          <tr><td><code>edit filename</code></td><td><span class="en">Open the console editor.</span><span class="fa">باز کردن ویرایشگر کنسول.</span></td></tr>
+          <tr><td><code>exit</code> / <code>quit</code></td><td><span class="en">Exit the REPL.</span><span class="fa">خروج از محیط تعاملی.</span></td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="doc-section" id="plugins">
+        <div class="section-kicker"><span class="en">11 · Extend Mini</span><span class="fa">۱۱ · گسترش Mini</span></div>
+        <h2><span class="en">Developer Mode and native C++ plugins</span><span class="fa">حالت توسعه‌دهنده و پلاگین‌های native با C++</span></h2>
+        <p><span class="en">Mini 5.0.0 includes a native plugin workflow. A plugin is a .mini package containing a real C++ source region. Mini extracts the C++ code, stages nearby headers, invokes g++, and creates a platform-native shared library with the .miniplugin suffix.</span><span class="fa">Mini 5.0.0 سیستم ساخت پلاگین native دارد. پلاگین یک بسته با پسوند .mini است که بخشی از کد واقعی C++ را در خود دارد. Mini کد C++ را استخراج می‌کند، هدرهای کنار فایل را آماده می‌کند، g++ را اجرا می‌کند و یک کتابخانه اشتراکی مخصوص سیستم‌عامل با پسوند .miniplugin می‌سازد.</span></p>
+        <h3><span class="en">Enter Developer Mode</span><span class="fa">ورود به Developer Mode</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Mini REPL</span><button class="copy-button" type="button">Copy code</button></div><pre><code>dev</code></pre></div>
+        <p><span class="en">Developer Mode clears the terminal, uses green foreground text, and keeps the terminal's own background. It is intentionally restricted: use help, devc, devp, cd, pwd, normal, main, exitdev, or exit.</span><span class="fa">Developer Mode ترمینال را پاک می‌کند، از متن سبزرنگ استفاده می‌کند و پس‌زمینه خود ترمینال را حفظ می‌کند. این محیط عمداً محدود است و دستورهای help، devc، devp، cd، pwd، normal، main، exitdev و exit را می‌پذیرد.</span></p>
+        <div class="callout warning"><span class="callout-icon">ⓘ</span><p><span class="en"><strong>Important:</strong> devc and devp are rejected in the normal console. Enter Developer Mode first. Use normal, main, or exitdev to return to the regular Mini prompt without quitting the program.</span><span class="fa"><strong>مهم:</strong> دستورهای devc و devp در کنسول عادی پذیرفته نمی‌شوند. ابتدا وارد Developer Mode شوید. برای بازگشت به محیط عادی بدون بستن Mini از normal، main یا exitdev استفاده کنید.</span></p></div>
+        <h3><span class="en">Compile by plugin name with devc</span><span class="fa">کامپایل بر اساس نام پلاگین با devc</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Developer console</span><button class="copy-button" type="button">Copy code</button></div><pre><code>devc :;: greet :;:</code></pre></div>
+        <p><span class="en">devc searches common source locations for greet.mini and writes plugins/greet.miniplugin beside the Mini executable. Use cd to change the search folder and pwd to display it.</span><span class="fa">دستور devc مسیرهای متداول را برای یافتن greet.mini جست‌وجو می‌کند و فایل plugins/greet.miniplugin را کنار فایل اجرایی Mini می‌سازد. برای تغییر پوشه جست‌وجو از cd و برای دیدن آن از pwd استفاده کنید.</span></p>
+        <h3><span class="en">Compile an explicit source path with devp</span><span class="fa">کامپایل از مسیر دقیق با devp</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Developer console or terminal</span><button class="copy-button" type="button">Copy code</button></div><pre><code>devp :;: examples/plugins/greet.mini :;:</code></pre></div>
+        <p><span class="en">From a regular terminal, the command-line shortcut is:</span><span class="fa">از ترمینال عادی نیز می‌توانید از این دستور استفاده کنید:</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Terminal</span><button class="copy-button" type="button">Copy code</button></div><pre><code>mini devp examples/plugins/greet.mini</code></pre></div>
+        <h3><span class="en">Plugin package structure</span><span class="fa">ساختار بسته پلاگین</span></h3>
+        <p><span class="en">A plugin document uses marker lines to separate Mini's package metadata from the C++ region. The code between the C++ markers is ordinary C++17, not Mini syntax.</span><span class="fa">فایل پلاگین از نشانه‌هایی برای جدا کردن اطلاعات بسته از بخش C++ استفاده می‌کند. کدی که بین نشانه‌های C++ قرار می‌گیرد، کد معمولی C++17 است و دستور زبان Mini نیست.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">greet.mini · simplified structure</span><button class="copy-button" type="button">Copy code</button></div><pre><code>+/mini-dev\+
+*$open$*
+0gcc0
+g++ :;: -Wall -Wextra :;:
+add :;: greet :;:
+!cpp!
+:;:
+#include <string>
+
+static MiniPluginAPI* miniApi = nullptr;
+
+static void greet_command(const char* arguments) {
+    const std::string name = arguments ? arguments : "there";
+    miniApi->println((std::string("Hello ") + name).c_str());
+}
+
+extern "C" MINI_PLUGIN_EXPORT void mini_plugin_init(MiniPluginAPI* api) {
+    miniApi = api;
+    api->register_command("greet", greet_command);
+}
+:;:
+?cpp?
+-/mini+dev\-</code></pre></div>
+        <div class="table-wrap"><table><thead><tr><th><span class="en">Marker</span><span class="fa">نشانه</span></th><th><span class="en">Meaning</span><span class="fa">معنی</span></th></tr></thead><tbody>
+          <tr><td><code>+/mini-dev\+</code> and <code>-/mini+dev\-</code></td><td><span class="en">Start and end of the plugin package.</span><span class="fa">شروع و پایان بسته پلاگین.</span></td></tr>
+          <tr><td><code>*$open$*</code></td><td><span class="en">Optional source-preservation marker. When present, Mini preserves source files in plugins/source.</span><span class="fa">نشانه اختیاری نگهداری سورس. در صورت وجود، Mini فایل‌های منبع را در plugins/source نگه می‌دارد.</span></td></tr>
+          <tr><td><code>0gcc0</code></td><td><span class="en">Marks the g++ build section.</span><span class="fa">بخش ساخت با g++ را مشخص می‌کند.</span></td></tr>
+          <tr><td><code>g++ :;: flags :;:</code></td><td><span class="en">Optional additional compiler flags.</span><span class="fa">پرچم‌های اختیاری کامپایلر.</span></td></tr>
+          <tr><td><code>add :;: name :;:</code></td><td><span class="en">Sets the output plugin name.</span><span class="fa">نام پلاگین خروجی را تعیین می‌کند.</span></td></tr>
+          <tr><td><code>!cpp!</code> ... <code>?cpp?</code></td><td><span class="en">Encloses the C++ source region.</span><span class="fa">بخش کد C++ را دربر می‌گیرد.</span></td></tr>
+        </tbody></table></div>
+        <h3><span class="en">Header files with .minih</span><span class="fa">فایل‌های هدر با پسوند .minih</span></h3>
+        <p><span class="en">Place companion .minih files next to the plugin .mini file. Mini stages helper.minih as helper.h during compilation, so include it with its normal C++ header name.</span><span class="fa">فایل‌های .minih را کنار فایل .mini پلاگین قرار دهید. Mini هنگام کامپایل helper.minih را به helper.h تبدیل می‌کند؛ بنابراین آن را با نام معمول هدر C++ فراخوانی کنید.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">C++ source region</span><button class="copy-button" type="button">Copy code</button></div><pre><code>#include "helper.h"
+#include <string>
+#include <vector></code></pre></div>
+      </section>
+
+      <section class="doc-section" id="plugin-api">
+        <div class="section-kicker"><span class="en">12 · Plugin development</span><span class="fa">۱۲ · توسعه پلاگین</span></div>
+        <h2><span class="en">Plugin API v1</span><span class="fa">رابط برنامه‌نویسی پلاگین نسخه ۱</span></h2>
+        <p><span class="en">Every plugin must export the initialization function mini_plugin_init(MiniPluginAPI*). Use the API pointer to register commands and interact with Mini.</span><span class="fa">هر پلاگین باید تابع راه‌اندازی mini_plugin_init(MiniPluginAPI*) را export کند. از اشاره‌گر API برای ثبت دستورها و ارتباط با Mini استفاده کنید.</span></p>
+        <div class="table-wrap"><table><thead><tr><th>API method</th><th><span class="en">Description</span><span class="fa">توضیح</span></th></tr></thead><tbody>
+          <tr><td><code>register_command(name, callback)</code></td><td><span class="en">Register a command that Mini programs can call after loading the plugin.</span><span class="fa">ثبت دستوری که برنامه‌های Mini پس از بارگذاری پلاگین می‌توانند اجرا کنند.</span></td></tr>
+          <tr><td><code>print(text)</code></td><td><span class="en">Print text without a newline.</span><span class="fa">چاپ متن بدون رفتن به خط بعدی.</span></td></tr>
+          <tr><td><code>println(text)</code></td><td><span class="en">Print text followed by a newline.</span><span class="fa">چاپ متن همراه با رفتن به خط بعدی.</span></td></tr>
+          <tr><td><code>get_number(name)</code> / <code>set_number(name, value)</code></td><td><span class="en">Read or write a numeric Mini variable.</span><span class="fa">خواندن یا تغییر متغیر عددی Mini.</span></td></tr>
+          <tr><td><code>get_string(name)</code> / <code>set_string(name, value)</code></td><td><span class="en">Read or write a string Mini variable.</span><span class="fa">خواندن یا تغییر متغیر رشته‌ای Mini.</span></td></tr>
+          <tr><td><code>report_error(message)</code></td><td><span class="en">Report an error through Mini's runtime output.</span><span class="fa">گزارش خطا از طریق خروجی خطای زمان اجرای Mini.</span></td></tr>
+        </tbody></table></div>
+        <h3><span class="en">Load and call a plugin</span><span class="fa">بارگذاری و اجرای پلاگین</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">use_plugin.mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>add :;: greet :;:
+greet "Mini developer"</code></pre></div>
+        <p><span class="en">The compiled plugin must be in the plugins directory beside the Mini executable. The plugin name in add must match the binary filename.</span><span class="fa">پلاگین کامپایل‌شده باید داخل پوشه plugins کنار فایل اجرایی Mini باشد. نام پلاگین در دستور add باید با نام فایل باینری یکسان باشد.</span></p>
+        <div class="callout danger"><span class="callout-icon">⚠</span><p><span class="en"><strong>Security:</strong> Native plugins run with the same operating-system permissions as Mini. A plugin can perform actions available to the user running Mini. Only load plugins from developers you trust.</span><span class="fa"><strong>امنیت:</strong> پلاگین‌های native با همان مجوزهای سیستم‌عاملی Mini اجرا می‌شوند. پلاگین می‌تواند کارهایی را انجام دهد که برای کاربر اجراکننده Mini مجاز است. فقط پلاگین‌های توسعه‌دهندگان مورد اعتماد را بارگذاری کنید.</span></p></div>
+      </section>
+
+      <section class="doc-section" id="standalone">
+        <div class="section-kicker"><span class="en">13 · Distribution</span><span class="fa">۱۳ · انتشار برنامه</span></div>
+        <h2><span class="en">Create a standalone executable</span><span class="fa">ساخت فایل اجرایی مستقل</span></h2>
+        <p><span class="en">Mini's --compile option packages a Mini source file together with an embedded copy of the interpreter. The generated executable extracts its embedded files into a temporary directory, runs the program, and cleans up the temporary files afterward.</span><span class="fa">گزینه --compile فایل منبع Mini را همراه با یک نسخه جاسازی‌شده از مفسر بسته‌بندی می‌کند. فایل اجرایی تولیدشده فایل‌های داخلی را در یک پوشه موقت استخراج می‌کند، برنامه را اجرا می‌کند و سپس فایل‌های موقت را پاک می‌کند.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Terminal</span><button class="copy-button" type="button">Copy code</button></div><pre><code>mini --compile game.mini game.exe</code></pre></div>
+        <p><span class="en">The output file name is up to you. This option is Mini's standalone-program packager; it is different from devc and devp, which build native C++ plugins.</span><span class="fa">نام فایل خروجی به انتخاب شماست. این گزینه بسته‌بندی‌کننده برنامه مستقل Mini است و با devc و devp که پلاگین native با C++ می‌سازند تفاوت دارد.</span></p>
+      </section>
+
+      <section class="doc-section" id="build">
+        <div class="section-kicker"><span class="en">14 · Build instructions</span><span class="fa">۱۴ · دستورهای ساخت</span></div>
+        <h2><span class="en">Build Mini from source</span><span class="fa">ساخت Mini از سورس</span></h2>
+        <p><span class="en">Building Mini requires a C++17-compatible compiler. CMake is optional. Running a prebuilt Mini executable does not require installing a C++ compiler.</span><span class="fa">برای کامپایل Mini به کامپایلری سازگار با C++17 نیاز دارید. استفاده از CMake اختیاری است. برای اجرای فایل اجرایی آماده Mini نیازی به نصب کامپایلر C++ نیست.</span></p>
+        <h3><span class="en">Linux — Ubuntu, Linux Mint, Debian</span><span class="fa">لینوکس — Ubuntu، Linux Mint و Debian</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Bash</span><button class="copy-button" type="button">Copy code</button></div><pre><code>sudo apt update
+sudo apt install g++
+chmod +x build.sh
+./build.sh
+./build/mini --version</code></pre></div>
+        <p><span class="en">The native Linux executable is created at build/mini. The plugin directory is build/plugins/.</span><span class="fa">فایل اجرایی بومی لینوکس در مسیر build/mini ساخته می‌شود. پوشه پلاگین‌ها نیز build/plugins/ است.</span></p>
+        <h3><span class="en">Build a Windows EXE from Linux</span><span class="fa">ساخت فایل EXE ویندوز از لینوکس</span></h3>
+        <p><span class="en">Cross-compiling lets you build the 64-bit Windows executable on Linux. Install the MinGW-w64 cross-compiler once on Linux; the Windows computer does not need g++, MinGW, MSYS2, or a compiler update just to run the produced Mini executable.</span><span class="fa">با کراس‌کامپایل می‌توانید فایل اجرایی ۶۴ بیتی ویندوز را در لینوکس بسازید. کامپایلر MinGW-w64 را یک بار روی لینوکس نصب کنید؛ کامپیوتر ویندوز برای اجرای فایل اجرایی Mini تولیدشده به g++، MinGW، MSYS2 یا به‌روزرسانی کامپایلر نیاز ندارد.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Bash · Linux Mint / Ubuntu</span><button class="copy-button" type="button">Copy code</button></div><pre><code>sudo apt update
+sudo apt install g++-mingw-w64-x86-64
+chmod +x build_windows.sh
+./build_windows.sh</code></pre></div>
+        <div class="callout"><span class="callout-icon">✓</span><p><span class="en"><strong>Output:</strong> build/windows/mini.exe. Copy this file to Windows and run it. The script checks the compiler target and C++17 std::filesystem support. It statically links the MinGW C/C++ runtime to reduce extra DLL requirements; normal Windows system DLLs are still used.</span><span class="fa"><strong>خروجی:</strong> فایل build/windows/mini.exe ساخته می‌شود. آن را به ویندوز منتقل و اجرا کنید. اسکریپت هدف کامپایلر و پشتیبانی C++17 از std::filesystem را بررسی می‌کند. کتابخانه‌های زمان اجرای C/C++ مربوط به MinGW به‌صورت ایستا لینک می‌شوند تا نیاز به DLLهای اضافی کمتر شود؛ DLLهای عادی سیستم ویندوز همچنان استفاده می‌شوند.</span></p></div>
+        <p><span class="en">If the compiler has a different command name, set MINGW_CXX. Fedora uses mingw64-gcc-c++; Arch Linux uses mingw-w64-gcc.</span><span class="fa">اگر نام دستور کامپایلر متفاوت است، متغیر MINGW_CXX را تنظیم کنید. در Fedora بسته mingw64-gcc-c++ و در Arch Linux بسته mingw-w64-gcc استفاده می‌شود.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Bash · custom compiler</span><button class="copy-button" type="button">Copy code</button></div><pre><code>MINGW_CXX=x86_64-w64-mingw32-g++ ./build_windows.sh</code></pre></div>
+        <div class="link-row"><a class="button small" href="https://raw.githubusercontent.com/hirad31/Mini/main/Release/5.0.0/build_windows.sh" target="_blank" rel="noopener"><span class="en">View build_windows.sh ↗</span><span class="fa">مشاهده build_windows.sh ↗</span></a></div>
+        <h3><span class="en">Windows — MinGW-w64 / MSYS2 UCRT64</span><span class="fa">ویندوز — MinGW-w64 / MSYS2 UCRT64</span></h3>
+        <p><span class="en">Use a recent MinGW-w64 toolchain with C++17 std::filesystem support. The project recommends MSYS2 UCRT64 and GCC 10 or newer. Add the toolchain's bin directory to PATH, then run build.bat from the project root.</span><span class="fa">از نسخه جدید MinGW-w64 با پشتیبانی C++17 و std::filesystem استفاده کنید. پروژه MSYS2 UCRT64 و GCC نسخه ۱۰ یا جدیدتر را پیشنهاد می‌کند. پوشه bin ابزار را به PATH اضافه کنید و build.bat را از ریشه پروژه اجرا کنید.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Command Prompt</span><button class="copy-button" type="button">Copy code</button></div><pre><code>build.bat
+build\mini.exe --version</code></pre></div>
+        <p><span class="en">The executable is written to build\mini.exe. The build script checks std::filesystem support before compiling the full project.</span><span class="fa">فایل اجرایی در build\mini.exe ساخته می‌شود. اسکریپت پیش از کامپایل کل پروژه، پشتیبانی std::filesystem را بررسی می‌کند.</span></p>
+        <h3><span class="en">macOS</span><span class="fa">macOS</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Terminal</span><button class="copy-button" type="button">Copy code</button></div><pre><code>xcode-select --install
+chmod +x build.sh
+./build.sh
+./build/mini --version</code></pre></div>
+        <p><span class="en">Apple's command-line developer tools provide a g++ command that is commonly backed by Apple Clang.</span><span class="fa">ابزارهای توسعه خط فرمان Apple دستوری با نام g++ فراهم می‌کنند که معمولاً در پشت صحنه از Apple Clang استفاده می‌کند.</span></p>
+        <h3><span class="en">CMake — all supported desktop platforms</span><span class="fa">CMake — تمام سیستم‌عامل‌های دسکتاپ پشتیبانی‌شده</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Terminal</span><button class="copy-button" type="button">Copy code</button></div><pre><code>cmake -S . -B build-cmake
+cmake --build build-cmake --config Release</code></pre></div>
+        <p><span class="en">CMake builds the Mini executable. To use devc or devp later, a working g++ command must also be available on PATH.</span><span class="fa">CMake فایل اجرایی Mini را می‌سازد. برای استفاده از devc یا devp نیز باید دستور g++ در PATH قابل دسترسی باشد.</span></p>
+      </section>
+
+      <section class="doc-section" id="examples">
+        <div class="section-kicker"><span class="en">15 · Learn by doing</span><span class="fa">۱۵ · یادگیری با تمرین</span></div>
+        <h2><span class="en">Examples, tests, and source files</span><span class="fa">مثال‌ها، تست‌ها و فایل‌های سورس</span></h2>
+        <p><span class="en">The version 5.0.0 source folder includes example plugin files and regression tests. Explore them to see real code and verify changes locally.</span><span class="fa">پوشه سورس نسخه 5.0.0 شامل فایل‌های نمونه پلاگین و تست‌های رگرسیون است. آن‌ها را بررسی کنید تا کد واقعی را ببینید و تغییرات را در سیستم خود آزمایش کنید.</span></p>
+        <div class="grid-2">
+          <div class="card"><h3><span class="en">Plugin examples</span><span class="fa">مثال‌های پلاگین</span></h3><p><code>examples/plugins/greet.mini</code><br><code>examples/plugins/message.minih</code><br><code>examples/plugins/use_plugin.mini</code></p><p><span class="en">A native plugin, helper header, and a Mini program that loads the plugin.</span><span class="fa">یک پلاگین native، هدر کمکی و برنامه Mini برای بارگذاری پلاگین.</span></p></div>
+          <div class="card"><h3><span class="en">Regression tests</span><span class="fa">تست‌های رگرسیون</span></h3><p><code>tests/control_flow.mini</code><br><code>tests/colors.mini</code><br><code>tests/brace_blocks.mini</code><br><code>tests/wait_inside_loop.mini</code></p><p><span class="en">Tests for nested blocks, colors, brace syntax, and keyboard waiting.</span><span class="fa">تست بلوک‌های تو‌در‌تو، رنگ‌ها، دستورهای آکولادی و انتظار برای صفحه‌کلید.</span></p></div>
+        </div>
+        <h3><span class="en">Run the test scripts</span><span class="fa">اجرای اسکریپت‌های تست</span></h3>
+        <div class="codebox"><div class="code-head"><span class="language">Bash</span><button class="copy-button" type="button">Copy code</button></div><pre><code>./tests/dev_console_test.sh
+./tests/run_smoke_tests.sh
+./tests/plugin_devc_test.sh</code></pre></div>
+        <div class="link-row">
+          <a class="button small" href="https://github.com/hirad31/Mini/tree/main/Release/5.0.0/examples" target="_blank" rel="noopener"><span class="en">Browse examples ↗</span><span class="fa">مشاهده مثال‌ها ↗</span></a>
+          <a class="button small" href="https://github.com/hirad31/Mini/tree/main/Release/5.0.0" target="_blank" rel="noopener"><span class="en">Browse v5.0.0 source ↗</span><span class="fa">مشاهده سورس نسخه 5.0.0 ↗</span></a>
+          <a class="button small" href="https://github.com/hirad31/Mini/blob/main/Release/5.0.0/README.md" target="_blank" rel="noopener"><span class="en">Version README ↗</span><span class="fa">راهنمای نسخه ↗</span></a>
+        </div>
+      </section>
+
+      <section class="doc-section" id="security">
+        <div class="section-kicker"><span class="en">16 · Compatibility & safety</span><span class="fa">۱۶ · سازگاری و ایمنی</span></div>
+        <h2><span class="en">Platforms, terminals, and security</span><span class="fa">سیستم‌عامل‌ها، ترمینال و امنیت</span></h2>
+        <h3><span class="en">Platform compatibility</span><span class="fa">سازگاری با سیستم‌عامل‌ها</span></h3>
+        <p><span class="en">Mini provides build workflows for Windows, Linux, and macOS. Terminal input, keyboard handling, dynamic libraries, and native plugins depend on operating-system APIs and toolchains, so behavior may differ by platform.</span><span class="fa">Mini روش‌های ساخت برای Windows، Linux و macOS دارد. ورودی ترمینال، مدیریت صفحه‌کلید، کتابخانه‌های پویا و پلاگین‌های native به API و ابزارهای هر سیستم‌عامل وابسته‌اند؛ بنابراین ممکن است رفتار آن‌ها در سیستم‌عامل‌های مختلف یکسان نباشد.</span></p>
+        <h3><span class="en">Terminal colors</span><span class="fa">رنگ‌های ترمینال</span></h3>
+        <p><span class="en">Mini uses ANSI color sequences. Modern terminal emulators generally provide the best experience. Use --nocolor if a terminal does not display ANSI colors correctly.</span><span class="fa">Mini از کدهای رنگ ANSI استفاده می‌کند. ترمینال‌های مدرن معمولاً بهترین تجربه را ارائه می‌دهند. اگر ترمینال رنگ‌های ANSI را درست نمایش نمی‌دهد از --nocolor استفاده کنید.</span></p>
+        <div class="codebox"><div class="code-head"><span class="language">Mini</span><button class="copy-button" type="button">Copy code</button></div><pre><code>print "{:light_green:}Ready{:end:}"
+println "{:red:}Warning{:end:}"</code></pre></div>
+        <h3><span class="en">Native plugin security</span><span class="fa">امنیت پلاگین‌های native</span></h3>
+        <p><span class="en">A .miniplugin file is compiled native code, not a sandboxed script. It runs with the permissions of the Mini process. Compiled plugins are optimized and stripped, but they are not cryptographically encrypted and cannot be guaranteed to be impossible to reverse engineer.</span><span class="fa">فایل .miniplugin کد native کامپایل‌شده است و اسکریپت sandbox‌شده نیست. این فایل با مجوزهای پردازش Mini اجرا می‌شود. پلاگین‌های کامپایل‌شده بهینه و نمادزدایی می‌شوند، اما رمزنگاری‌شده نیستند و نمی‌توان تضمین کرد که مهندسی معکوس آن‌ها غیرممکن باشد.</span></p>
+        <div class="callout danger"><span class="callout-icon">⚠</span><p><span class="en">Do not run unknown native plugins. Review their source code and only load binaries from trusted sources.</span><span class="fa">پلاگین native ناشناس را اجرا نکنید. سورس آن را بررسی کنید و فقط فایل‌های باینری منابع مورد اعتماد را بارگذاری کنید.</span></p></div>
+      </section>
+
+      <section class="doc-section" id="contribute">
+        <div class="section-kicker"><span class="en">17 · Community</span><span class="fa">۱۷ · جامعه پروژه</span></div>
+        <h2><span class="en">Contribute to Mini</span><span class="fa">در توسعه Mini مشارکت کنید</span></h2>
+        <p><span class="en">Mini is actively developed, and contributions are welcome. You do not need to be an expert C++ developer to help: documentation improvements, examples, bug reports, and clear feature suggestions are valuable too.</span><span class="fa">Mini در حال توسعه است و از مشارکت دیگران استقبال می‌شود. برای کمک کردن لازم نیست حتماً توسعه‌دهنده حرفه‌ای C++ باشید؛ بهبود مستندات، مثال‌ها، گزارش باگ و پیشنهادهای روشن نیز ارزشمند هستند.</span></p>
+        <div class="grid-3">
+          <div class="card"><h3><span class="en">Report a bug</span><span class="fa">گزارش باگ</span></h3><p><span class="en">Include your OS, Mini version, a minimal reproduction, and the complete error output.</span><span class="fa">سیستم‌عامل، نسخه Mini، مثال کوچک برای بازتولید خطا و متن کامل خطا را بنویسید.</span></p></div>
+          <div class="card"><h3><span class="en">Improve docs</span><span class="fa">بهبود مستندات</span></h3><p><span class="en">Fix unclear explanations, add examples, or translate more learning material.</span><span class="fa">توضیح‌های مبهم را اصلاح کنید، مثال اضافه کنید یا آموزش‌های بیشتری ترجمه کنید.</span></p></div>
+          <div class="card"><h3><span class="en">Build plugins</span><span class="fa">ساخت پلاگین</span></h3><p><span class="en">Create useful native extensions and share their source and usage instructions.</span><span class="fa">افزونه‌های native کاربردی بسازید و سورس و راهنمای استفاده آن‌ها را منتشر کنید.</span></p></div>
+        </div>
+        <div class="link-row">
+          <a class="button primary" href="https://github.com/hirad31/Mini/issues" target="_blank" rel="noopener"><span class="en">Report an issue ↗</span><span class="fa">گزارش مشکل ↗</span></a>
+          <a class="button" href="https://github.com/hirad31/Mini" target="_blank" rel="noopener"><span class="en">Open repository ↗</span><span class="fa">باز کردن مخزن ↗</span></a>
+        </div>
+        <h3><span class="en">Development status</span><span class="fa">وضعیت توسعه</span></h3>
+        <p><span class="en">Version 5.0.0 includes substantial improvements, but the project may still contain bugs or platform-specific limitations. Check the repository for the latest source and updates.</span><span class="fa">نسخه 5.0.0 شامل بهبودهای زیادی است، اما ممکن است پروژه هنوز باگ یا محدودیت‌های وابسته به سیستم‌عامل داشته باشد. برای دریافت آخرین سورس و به‌روزرسانی‌ها، مخزن را بررسی کنید.</span></p>
+        <h3><span class="en">License</span><span class="fa">مجوز</span></h3>
+        <p><span class="en">The project README identifies the license as MIT. Read the LICENSE file in the repository for the full license text and terms.</span><span class="fa">در README پروژه، مجوز MIT ذکر شده است. برای مشاهده متن کامل و شرایط مجوز، فایل LICENSE مخزن را بخوانید.</span></p>
+      </section>
+
+      <section class="doc-section" id="faq">
+        <div class="section-kicker"><span class="en">18 · Help</span><span class="fa">۱۸ · راهنمایی</span></div>
+        <h2><span class="en">Frequently asked questions</span><span class="fa">پرسش‌های متداول</span></h2>
+        <details><summary><span class="en">How do I run a Mini program?</span><span class="fa">چطور برنامه Mini را اجرا کنم؟</span></summary><p><span class="en">Save your code in a .mini file and run mini program.mini from a terminal.</span><span class="fa">کد را در یک فایل با پسوند .mini ذخیره کنید و از ترمینال دستور mini program.mini را اجرا کنید.</span></p></details>
+        <details><summary><span class="en">Do I need C++ to run Mini?</span><span class="fa">برای اجرای Mini به C++ نیاز دارم؟</span></summary><p><span class="en">No separate C++ compiler is needed to run a prebuilt Mini executable. A C++17-compatible compiler is needed to build Mini from source and g++ is needed for native plugin compilation.</span><span class="fa">برای اجرای فایل اجرایی آماده Mini به کامپایلر جداگانه C++ نیاز ندارید. برای ساخت Mini از سورس به کامپایلر سازگار با C++17 و برای کامپایل پلاگین‌های native به g++ نیاز است.</span></p></details>
+        <details><summary><span class="en">Can I build a Windows EXE on Linux?</span><span class="fa">آیا می‌توانم در لینوکس فایل EXE ویندوز بسازم؟</span></summary><p><span class="en">Yes. Install g++-mingw-w64-x86-64 on Linux and run build_windows.sh from the Mini 5.0.0 project directory.</span><span class="fa">بله. بسته g++-mingw-w64-x86-64 را در لینوکس نصب کنید و از پوشه پروژه Mini 5.0.0 اسکریپت build_windows.sh را اجرا کنید.</span></p></details>
+        <details><summary><span class="en">How do I create a native plugin?</span><span class="fa">چطور پلاگین native بسازم؟</span></summary><p><span class="en">Enter Developer Mode with dev, read its help, then use devc for name-based compilation or devp for an explicit source path. Load the plugin with add.</span><span class="fa">با دستور dev وارد Developer Mode شوید و راهنمای آن را بخوانید؛ سپس برای کامپایل بر اساس نام از devc یا برای مسیر مشخص از devp استفاده کنید. پلاگین را با add بارگذاری کنید.</span></p></details>
+        <details><summary><span class="en">Can Linux load a Windows plugin?</span><span class="fa">آیا لینوکس می‌تواند پلاگین ویندوز را بارگذاری کند؟</span></summary><p><span class="en">No. Native plugins must match the operating system and ABI of the Mini executable. Build a separate plugin for each target platform.</span><span class="fa">خیر. پلاگین native باید با سیستم‌عامل و ABI فایل اجرایی Mini سازگار باشد. برای هر سیستم‌عامل هدف، پلاگین جداگانه بسازید.</span></p></details>
+        <details><summary><span class="en">How can I disable terminal colors?</span><span class="fa">چطور رنگ‌های ترمینال را خاموش کنم؟</span></summary><p><span class="en">Run Mini with the --nocolor option, for example mini --nocolor program.mini.</span><span class="fa">Mini را با گزینه --nocolor اجرا کنید؛ برای مثال mini --nocolor program.mini.</span></p></details>
+        <details><summary><span class="en">Where can I find the source code?</span><span class="fa">سورس کد را از کجا پیدا کنم؟</span></summary><p><span class="en">The Mini 5.0.0 source is in the Release/5.0.0 directory of the GitHub repository.</span><span class="fa">سورس Mini 5.0.0 در پوشه Release/5.0.0 مخزن GitHub قرار دارد.</span></p></details>
+      </section>
+
+      <footer class="footer">
+        <strong>Mini Language 5.0.0</strong><br>
+        <span class="en">Made with ♥ in C++ by an Iranian developer.</span>
+        <span class="fa">ساخته‌شده با ♥ در C++ توسط یک توسعه‌دهنده ایرانی.</span>
+        <br><br>
+        <a href="https://github.com/hirad31/Mini" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/hirad31/Mini/tree/main/Release/5.0.0" target="_blank" rel="noopener">Source code</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/hirad31/Mini/issues" target="_blank" rel="noopener">Issues</a>
+        <br><span style="font-size:10px">© <span id="year"></span> Mini Language Project</span>
+      </footer>
+    </main>
+  </div>
+
+  <a class="back-top" id="backTop" href="#home" aria-label="Back to top">↑</a>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const langButton = document.getElementById("langToggle");
+      const menuButton = document.getElementById("menuToggle");
+      const sidebar = document.getElementById("sidebar");
+      const search = document.getElementById("docSearch");
+      const emptySearch = document.getElementById("emptySearch");
+      const backTop = document.getElementById("backTop");
+
+      function setLanguage(lang) {
+        const chosen = lang === "fa" ? "fa" : "en";
+        body.dataset.lang = chosen;
+        document.documentElement.lang = chosen;
+        document.documentElement.dir = chosen === "fa" ? "rtl" : "ltr";
+        langButton.textContent = chosen === "en" ? "FA" : "EN";
+        search.placeholder = chosen === "en" ? "Search sections..." : "جست‌وجوی بخش‌ها...";
+        document.title = chosen === "en"
+          ? "Mini Language 5.0.0 — Official Documentation"
+          : "زبان برنامه‌نویسی Mini 5.0.0 — مستندات رسمی";
+        try { localStorage.setItem("mini-docs-language", chosen); } catch (e) {}
+        runSearch();
+      }
+
+      try {
+        const saved = localStorage.getItem("mini-docs-language");
+        if (saved === "fa") setLanguage("fa");
+      } catch (e) {}
+
+      langButton.addEventListener("click", function () {
+        setLanguage(body.dataset.lang === "en" ? "fa" : "en");
+      });
+
+      menuButton.addEventListener("click", function () {
+        const open = body.classList.toggle("nav-open");
+        menuButton.setAttribute("aria-expanded", String(open));
+      });
+
+      sidebar.querySelectorAll("a[href^='#']").forEach(function (link) {
+        link.addEventListener("click", function () {
+          body.classList.remove("nav-open");
+          menuButton.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.querySelectorAll(".copy-button").forEach(function (button) {
+        button.addEventListener("click", async function () {
+          const code = button.closest(".codebox").querySelector("code").innerText;
+          const original = button.textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = body.dataset.lang === "fa" ? "کپی شد ✓" : "Copied ✓";
+          } catch (e) {
+            const range = document.createRange();
+            range.selectNodeContents(button.closest(".codebox").querySelector("code"));
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = body.dataset.lang === "fa" ? "متن را انتخاب کردم" : "Code selected";
+          }
+          window.setTimeout(function () { button.textContent = original; }, 1600);
+        });
+      });
+
+      function runSearch() {
+        const query = search.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        document.querySelectorAll(".side-link[data-section]").forEach(function (link) {
+          const section = document.getElementById(link.dataset.section);
+          if (!section) return;
+          const source = (section.innerText + " " + link.innerText).toLocaleLowerCase();
+          const match = !query || source.includes(query);
+          link.style.display = match ? "flex" : "none";
+          section.style.display = match ? "" : "none";
+          if (match) visible++;
+        });
+        emptySearch.style.display = query && visible === 0 ? "block" : "none";
+      }
+      search.addEventListener("input", runSearch);
+
+      window.addEventListener("scroll", function () {
+        backTop.classList.toggle("visible", window.scrollY > 500);
+      }, { passive: true });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              document.querySelectorAll(".side-link").forEach(function (link) {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: "-25% 0px -65% 0px" });
+        document.querySelectorAll(".doc-section").forEach(function (section) {
+          observer.observe(section);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
