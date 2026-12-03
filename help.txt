@@ -1,11 +1,11 @@
 ================================================================================
-                     MINI LANGUAGE v4.1.0 — COMPLETE REFERENCE
+                     MINI LANGUAGE v5.0.0 — COMPLETE REFERENCE
 ================================================================================
 
 Mini Language is a modern, interpreted programming language designed for
-readability and ease of use. Version 4.1.0 brings significant improvements
-in performance, error handling, and language features while preserving
-Mini's unique identity.
+readability and ease of use. Version 5.0.0 improves nested control flow,
+keyboard waiting, command parsing and inline console colors, and adds a native
+C++ plugin system for extending the language.
 
 Author: Mini Language Team
 Copyright: 2026
@@ -43,8 +43,10 @@ Copyright: 2026
 27. FAQ
 28. Best Practices
 29. Troubleshooting
-30. Mini 4.1.0 New Features
+30. Mini 4.1.0 New Features (Historical)
 31. Version History
+32. Mini 5.0.0 Plugins & Developer Mode
+33. Complete Plugin Authoring Walkthrough
 
 ================================================================================
                         1. INTRODUCTION
@@ -52,14 +54,15 @@ Copyright: 2026
 
 Mini Language is a programming language built for simplicity and clarity.
 It uses a clean, English-like syntax that makes programs easy to read
-and write. Version 4.1.0 is a major upgrade with:
+and write. Version 5.0.0 builds on the 4.x language and adds:
 
-  - Improved error messages with line numbers and suggestions
-  - Faster execution with optimized variable lookups
-  - New collection higher-order functions (map, filter, reduce)
-  - New string, math, and hash functions
-  - Enhanced REPL with more commands
-  - Better documentation and examples
+  - More reliable nested if/while/for/repeat block handling
+  - Brace-delimited and keyword-delimited function/control-flow blocks
+  - Keyboard waiting that works inside loops and conditions
+  - Improved println argument parsing and inline color reset
+  - Restricted developer console and native C++ plugin support
+  - devc/devp, add, .miniplugin plugin binaries and .minih headers
+  - Linux, macOS and Windows build scripts plus CMake
 
 ================================================================================
                         2. GETTING STARTED
@@ -70,6 +73,8 @@ Run a .mini file:
 
 Start the interactive REPL:
     mini
+    Mini clears the terminal (including scrollback where the terminal supports it)
+    before drawing the prompt. Running a .mini script or --help does not clear it.
 
 Get help:
     mini --help
@@ -85,7 +90,7 @@ Compile a Mini file to a standalone executable:
     mini --compile game.mini game.exe
 
 ================================================================================
-                     MINI 4.1.0 COMMAND-LINE OPTIONS
+                     MINI 5.0.0 COMMAND-LINE OPTIONS
 ================================================================================
 
     mini --help
@@ -94,6 +99,11 @@ Compile a Mini file to a standalone executable:
     mini --nocolor program.mini
     mini --compile program.mini
     mini --compile program.mini program.exe
+    mini devp plugin.mini
+
+The interactive REPL also accepts `dev` to enter the restricted developer console.
+Entering dev clears the terminal again. Developer mode changes text to green but
+keeps the terminal's own background; it does not paint a background color.
 
 `--nocolor` removes Mini's ANSI color sequences. `--compile` creates a standalone
 executable containing an embedded Mini interpreter and the Mini source.
@@ -734,6 +744,14 @@ A: Use the func keyword:
        return "Hello, " + name
    }
 
+Q: How do I build a native plugin?
+A: Enter `dev`, type `help`, and follow the plugin guide. You can also run
+   `devc :;: plugin_name :;:` in the developer console (or `mini devp plugin.mini`), then load it with `add :;: plugin_name :;:`.
+
+Q: How do I build a native plugin?
+A: Enter `dev`, type `help`, and follow the plugin guide. You can also run
+   `devc :;: plugin_name :;:` in the developer console (or `mini devp plugin.mini`), then load it with `add :;: plugin_name :;:`.
+
 Q: How do I handle errors?
 A: Use try/catch blocks:
    try {
@@ -793,7 +811,7 @@ Problem: "Type mismatch"
 Solution: Make sure you're using the correct data type.
 
 ================================================================================
-                 30. MINI 4.1.0 NEW FEATURES
+                 30. MINI 4.1.0 NEW FEATURES (HISTORICAL)
 ================================================================================
 
 Quoted file content keeps spaces:
@@ -866,12 +884,23 @@ No-color mode:
 This disables Mini's ANSI/console color output for older terminals and simple
 command prompts.
 
-Backward compatibility:
-    C++17 is required. The codebase intentionally avoids std::filesystem and
-    newer language features so it can be built with GCC / MinGW g++ 6.3.0.
+Build requirements:
+    C++17 is required. The project uses std::filesystem for the plugin build
+    staging process. Use a recent GCC / MinGW-w64 g++ toolchain.
 ================================================================================
                       31. VERSION HISTORY
 ================================================================================
+
+v5.0.0 (2026)
+  - Fixed nested if/while block matching and parenthesized control-flow headers
+  - Made stop terminate active loops and improved nested wait behavior
+  - Added cross-platform keyboard wait and POSIX key polling
+  - Fixed command calls with quoted text containing spaces
+  - Improved inline color reset for println
+  - Added restricted dev console and C++ native plugin support
+  - Added devc/devp, add, .miniplugin, .minih and plugin API v1
+  - Updated dev console to black/green and added cd/pwd navigation
+  - Added build.sh, build.bat and CMake project files
 
 v4.0.0 (2026)
   - Collection higher-order functions (map, filter, reduce, find)
@@ -931,6 +960,8 @@ wait
 
 Examples:
     wait key a
+    wait keyboard a
+    wait keybord a       (accepted alias)
     wait key enter
     wait mouse left
     wait mouse right
@@ -960,3 +991,345 @@ Available color names:
 
 --nocolor also removes inline color tags, so the same Mini program can
 be used on old terminals that do not support colors.
+
+
+================================================================================
+                         MINI 5.0.0 PLUGINS & DEVELOPER MODE
+================================================================================
+
+Developer console:
+    Start Mini, type: dev. The screen is cleared and Mini keeps your terminal's
+    background while using green foreground text.
+    devc and devp work only inside developer mode. They are rejected in the
+    normal console, so enter dev before compiling a plugin.
+    Type help for the plugin format, C API and complete example.
+
+    normal                      Return to the normal Mini console
+    main / exitdev              Alternative names for normal
+    exit                        Quit Mini completely
+
+    The normal prompt shows only: <current-path>
+    The developer prompt shows: MINI-DEV (current-path) >
+    Both paths update immediately after cd.
+
+Compile a plugin (inside developer mode only):
+    devc :;: plugin_name :;:   Find plugin_name.mini and compile it
+    devp :;: plugin.mini :;:   Compile an explicit source path
+    cd path                   Change the source-search directory
+    pwd                       Show the current directory
+    mini devp plugin.mini     Command-line compilation outside the REPL
+
+Load a plugin in a regular Mini program:
+    add :;: plugin_name :;:
+
+Plugin package structure:
+    +/mini-dev\+
+    *$open$*                  Optional source preservation marker
+    0gcc0                     Select the g++ build section
+    g++ :;: -Wall -Wextra :;: Optional extra compiler flags
+    add :;: plugin_name :;:   Output plugin name
+    !cpp!
+    :;:
+    // Real C++17 code goes here. This is not Mini syntax.
+    extern "C" MINI_PLUGIN_EXPORT void mini_plugin_init(MiniPluginAPI* api) {
+        // Register commands through api->register_command(...).
+    }
+    :;:
+    ?cpp?
+    -/mini+dev\-
+
+Header files:
+    Put .minih files next to the plugin .mini file.
+    A .minih file uses the same package and C++ section delimiters.
+    Include it in C++ with its normal .h name, e.g. #include "helper.h".
+    The plugin builder stages helper.minih as helper.h for g++.
+
+Plugin ABI v1:
+    mini/plugin_api.h defines MiniPluginAPI and MiniPluginCommand.
+    API methods: register_command, print, println, get_number, set_number,
+    get_string, set_string and report_error.
+    Every plugin must export mini_plugin_init(MiniPluginAPI*).
+
+Build the Mini interpreter:
+    Linux:   sudo apt install g++ && chmod +x build.sh && ./build.sh
+    macOS:   xcode-select --install && chmod +x build.sh && ./build.sh
+    Windows: install MinGW-w64, then run build.bat
+    CMake:   cmake -S . -B build-cmake && cmake --build build-cmake --config Release
+
+The .miniplugin output is a native shared-library binary. It is optimized and
+symbol-stripped, but it is not cryptographically encrypted and cannot be
+promised to be impossible to reverse-engineer. Native plugins run with the
+same permissions as Mini; load only plugins from trusted developers.
+
+
+================================================================================
+             MINI 5.0.0 — COMPLETE PLUGIN AUTHORING WALKTHROUGH
+================================================================================
+
+A) WHAT A PLUGIN DOES
+
+A Mini plugin is native C++ code packaged inside a text source container whose
+filename ends in .mini. The container is parsed by Mini, then its C++ section is
+compiled by the system g++ command into a native shared library. Mini loads that
+library when a normal Mini program executes the add command.
+
+The compiled output is always named:
+    plugins/plugin_name.miniplugin
+
+The plugins directory is next to the Mini executable, not necessarily next to
+the current working directory. This is also the location searched by add.
+
+B) ENTER THE DEVELOPER CONSOLE
+
+    mini
+    dev
+    help
+
+Developer mode is deliberately restricted. It does not interpret normal Mini
+statements. Allowed commands:
+    help                         Display plugin SDK help
+    devc :;: plugin_name :;:     Find plugin_name.mini and compile it
+    devp :;: path/plugin.mini :;: Compile an explicit source path
+    cd path                      Change the source-search directory
+    cd ..                        Move to the parent directory
+    cd                           Return to the home directory
+    pwd                          Display the current directory
+    normal                       Return to the normal Mini console
+    main / exitdev                Aliases for normal
+    exit                         Quit Mini completely
+
+The normal prompt displays only the current working directory as <path>.
+The developer prompt displays MINI-DEV (path) >. Both paths update immediately
+after cd; the normal prompt intentionally has no MINI label.
+Type normal (or main / exitdev) to return to the normal console without quitting.
+
+
+The devc search locations include the current directory, its plugins/ and
+examples/plugins/ folders, the executable directory, and published source files
+under plugins/source/plugin_name/.
+
+C) COMPLETE PLUGIN SOURCE EXAMPLE
+
+Create examples/plugins/greet.mini with this exact structure:
+
+    +/mini-dev\+
+    0gcc0
+    g++ :;: -Wall -Wextra :;:
+    add :;: greet :;:
+    !cpp!
+    :;:
+    #include "plugin_api.h"
+
+    static MiniPluginAPI* mini_api = nullptr;
+
+    static void greet_command(const char* args) {
+        const char* message = (args && *args) ? args : "Hello from a Mini plugin!";
+        mini_api->println(message);
+    }
+
+    extern "C" MINI_PLUGIN_EXPORT void mini_plugin_init(MiniPluginAPI* api) {
+        if (!api || api->abi_version != 1) return;
+        mini_api = api;
+        api->register_command("greet", greet_command);
+    }
+    :;:
+    ?cpp?
+    -/mini+dev\-
+
+Important markers:
+    +/mini-dev\+       Package opening marker
+    0gcc0               Selects the g++ plugin build section
+    g++ :;: FLAGS :;:   Optional command-line flags passed to g++
+    add :;: name :;:    Optional output name; use only the name, no extension
+    !cpp!               Starts the raw C++ source section
+    :;:                 Optional visual separator around the C++ source
+    ?cpp?               Ends the raw C++ source section
+    -/mini+dev\-       Package closing marker
+    *$open$*            Optional source publication marker; place before !cpp!
+
+Do not put Mini comments inside the raw C++ region. Use C++ comments there
+(// ... or /* ... */). Everything between !cpp! and ?cpp? is ordinary C++17.
+
+D) COMPILE AND LOAD THE EXAMPLE
+
+    mini
+    dev
+    cd examples/plugins
+    devc :;: greet :;:
+    exit
+
+This should create plugins/greet.miniplugin beside the Mini executable.
+Now create a normal Mini file, for example use_plugin.mini:
+
+    add :;: greet :;:
+    greet "Mini developer"
+
+Run it with:
+    mini use_plugin.mini
+
+If `add` says that the plugin is missing, verify that the binary exists in the
+plugins folder beside the mini executable and that its basename matches the
+name passed to add. Compile it again with devc after changing the source.
+
+E) HEADER FILES (.minih)
+
+A helper header is saved as helper.minih beside the plugin's .mini source. It
+uses the same package markers as a plugin source, but its C++ region contains
+header declarations and definitions. Include the normal C++ header filename:
+
+    #include "helper.h"
+
+During compilation Mini copies the C++ contents of helper.minih into a temporary
+helper.h file for g++. You may also include normal system headers such as:
+
+    #include <string>
+    #include <vector>
+    #include <iostream>
+
+The .minih file is not included in the plugin binary as text; it is compiled
+with the plugin source. Keep custom .minih files beside the source .mini file.
+
+F) MINI PLUGIN API — ABI VERSION 1
+
+Include plugin_api.h. Mini makes it available automatically in the compiler's
+include directory, so an explicit include is optional but recommended.
+
+    typedef void (*MiniPluginCommand)(const char* arguments);
+
+    api->register_command("command_name", callback);
+        Registers a new command that can be used after add loads the plugin.
+        Command names should contain letters, numbers or underscores.
+
+    api->print("text");
+        Writes text without appending a newline.
+
+    api->println("text");
+        Writes text followed by a newline.
+
+    api->get_number("score");
+        Reads a Mini numeric variable. Missing or non-numeric variables return 0.
+
+    api->set_number("score", 42);
+        Sets a Mini numeric variable.
+
+    api->get_string("player");
+        Reads a Mini string variable. The returned pointer is managed by Mini;
+        copy the string if it must remain valid after another API string read.
+
+    api->set_string("player", "Hirad");
+        Sets a Mini string variable.
+
+    api->report_error("Something went wrong");
+        Reports an error through Mini's runtime error output.
+
+Required plugin initialization function:
+    extern "C" MINI_PLUGIN_EXPORT void mini_plugin_init(MiniPluginAPI* api)
+
+Mini 5.0.0 keeps plugin handles loaded for the current process lifetime.
+
+G) COMPILER AND OPERATING SYSTEMS
+
+The plugin compiler command is g++. A separately named C++ product is not
+needed; g++ is the compiler driver for C++.
+
+Linux (Debian, Ubuntu, Linux Mint):
+    sudo apt update
+    sudo apt install g++
+
+Fedora:
+    sudo dnf install gcc-c++
+
+Arch Linux:
+    sudo pacman -S gcc
+
+macOS:
+    xcode-select --install
+    Apple's command line tools provide a g++ command, commonly backed by Clang.
+
+Windows:
+    Install recent MinGW-w64 g++ (MSYS2 UCRT64 is recommended; GCC 10+), then add
+    its bin directory to PATH. Verify `g++ --version` in the same terminal.
+    Build the complete project from its root with `build.bat`; do not compile only
+    main.cpp. `NOMINMAX` is required before windows.h so Win32 min/max macros do
+    not break standard C++ calls. Mini builds Windows plugins as DLL-compatible
+    native libraries.
+
+The same .miniplugin suffix is used on all supported systems, but the actual
+binary format is platform-specific. A Windows DLL plugin cannot be loaded by a
+native Linux/macOS Mini executable, and a Linux shared object cannot be loaded by
+Windows Mini. Build a plugin for the operating system where it will run.
+
+For cross-platform plugins, put the required includes and implementations in
+the .mini plugin's !cpp! section. Select OS-specific headers and code with C++
+preprocessor checks, for example:
+
+    #if defined(_WIN32)
+    #include <windows.h>
+    #elif defined(__APPLE__)
+    #include <TargetConditionals.h>
+    #include <unistd.h>
+    #elif defined(__linux__)
+    #include <unistd.h>
+    #endif
+
+Use the matching native API/library on each platform. Reusable helper headers
+can be stored as .minih files beside the plugin source and included by their
+normal C++ name, e.g. #include "helper.h". System and third-party headers are
+included normally from the C++ section and must be installed for the target OS.
+
+Wine is optional. On Linux/macOS it can be used as a compatibility layer to run
+some Windows compiler/build tools or a Windows build of Mini when you specifically
+need a Windows DLL. Wine itself is not a compiler and does not convert a Windows
+DLL into a Linux/macOS library; a Windows-targeting compiler/toolchain creates
+that DLL. For ordinary Linux/macOS plugins, use native g++/Clang and native
+system libraries instead of using Wine. The `devc` build flags follow the OS
+that Mini itself was built for; a host-native g++ creates a host-native plugin.
+For a Windows DLL, use a Windows-targeted MinGW-w64 toolchain with Windows Mini
+(on Windows or in a configured Wine environment), or build it on Windows.
+
+You may select a g++-compatible compiler executable with CXX before launching
+Mini. The default is the command named g++.
+
+H) OPEN SOURCE, NATIVE BINARIES AND SECURITY
+
+Without *$open$*, Mini distributes the compiled .miniplugin binary, not the
+original .mini/.minih sources. With *$open$*, Mini copies the source files to:
+    plugins/source/plugin_name/
+
+A native binary is not encrypted. Optimization and symbol stripping make casual
+source browsing harder, but disassembly and reverse engineering are possible.
+No honest compiler can guarantee that a native binary is impossible to reverse.
+
+A plugin is native code and runs with the same operating-system permissions as
+Mini. It can access files, network resources and processes permitted to the user.
+Only compile code you understand and load plugins from developers you trust.
+Do not execute untrusted plugin source just because it has a .mini extension.
+
+I) TROUBLESHOOTING
+
+    g++ not found:
+        Install the compiler listed in section G and make sure g++ is on PATH.
+
+    Plugin source not found:
+        Check the spelling and filename plugin_name.mini. Use pwd and cd to move
+        to the source directory, or use devp with a full/relative source path.
+
+    Plugin not found by add:
+        Check plugins/plugin_name.miniplugin beside the Mini executable. The
+        argument to add is the basename without the extension.
+
+    Plugin load error / missing entry point:
+        Rebuild for the same operating system and CPU architecture as Mini.
+        Check dependent shared libraries and ensure mini_plugin_init is exported.
+
+    C++ include file not found:
+        Ensure the corresponding name.minih sits next to name.mini and include
+        its real C++ name with #include "name.h".
+
+    Compiler errors:
+        Read the g++ diagnostic above the Mini error. Try removing custom flags
+        from g++ :;: ... :;: and compile again with the default flags.
+
+================================================================================
+                    END OF MINI 5.0.0 PLUGIN GUIDE
+================================================================================
