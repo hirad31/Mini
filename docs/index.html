@@ -761,7 +761,7 @@ g++ :;: -Wall -Wextra :;:
 add :;: greet :;:
 !cpp!
 :;:
-#include <string>
+#include &lt;string&gt;
 
 static MiniPluginAPI* miniApi = nullptr;
 
@@ -788,7 +788,7 @@ extern "C" MINI_PLUGIN_EXPORT void mini_plugin_init(MiniPluginAPI* api) {
         <h3><span class="en">Header files with .minih</span><span class="fa">فایل‌های هدر با پسوند .minih</span></h3>
         <p><span class="en">Place companion .minih files next to the plugin .mini file. Mini stages helper.minih as helper.h during compilation, so include it with its normal C++ header name.</span><span class="fa">فایل‌های .minih را کنار فایل .mini پلاگین قرار دهید. Mini هنگام کامپایل helper.minih را به helper.h تبدیل می‌کند؛ بنابراین آن را با نام معمول هدر C++ فراخوانی کنید.</span></p>
         <div class="codebox"><div class="code-head"><span class="language">C++ source region</span><button class="copy-button" type="button">Copy code</button></div><pre><code>#include "helper.h"
-#include <string>
+#include &lt;string&gt;
 #include <vector></code></pre></div>
       </section>
 
