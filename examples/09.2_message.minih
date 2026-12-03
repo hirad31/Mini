@@ -1,0 +1,8 @@
++/mini-dev\+
+!cpp!
+:;:
+#pragma once
+#define MESSAGE_SUFFIX "! Welcome to Mini 5.0.0."
+:;:
+?cpp?
+-/mini+dev\-
