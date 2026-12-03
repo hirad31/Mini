@@ -1,0 +1,4 @@
+file_write "save.txt" "Hello neighbor"
+file_append "save.txt" " - Mini 4.1.0"
+file_read "save.txt"
+println file_content

@@ -1,0 +1,13 @@
+/build/
+/build-cmake/
+/build-*/
+/plugins/
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+*.minicpp
+
+# Mini compiled native plugins
+*.miniplugin

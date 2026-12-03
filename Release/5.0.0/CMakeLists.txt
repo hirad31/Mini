@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.16)
+project(MiniLanguage VERSION 5.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+file(GLOB MINI_SOURCES CONFIGURE_DEPENDS "mini/*.cpp")
+add_executable(mini main.cpp ${MINI_SOURCES})
+target_include_directories(mini PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mini")
+if(WIN32)
+    # Windows.h min/max macros otherwise break many std::min/std::max calls.
+    target_compile_definitions(mini PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+endif()
+if(UNIX AND NOT APPLE)
+    target_link_libraries(mini PRIVATE ${CMAKE_DL_LIBS})
+endif()
+if(MSVC)
+    target_compile_options(mini PRIVATE /W4)
+else()
+    target_compile_options(mini PRIVATE -Wall -Wextra)
+endif()
