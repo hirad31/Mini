@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mini 5.0.0 - A simple, beginner-friendly programming language written in C++.">
+<title>Mini Language 5.0.0</title>
+
+<style>
+:root {
+    --bg: #080d0a;
+    --panel: #111a14;
+    --green: #39e887;
+    --text: #e9f5ed;
+    --muted: #9aafa0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse at top, #12341f 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background: #080d0aee;
+    border-bottom: 1px solid #ffffff15;
+    padding: 14px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 5;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--green);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px 70px;
+}
+
+.version {
+    display: inline-block;
+    border: 1px solid #39e88755;
+    color: var(--green);
+    border-radius: 30px;
+    padding: 5px 15px;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    margin: 20px 0 0;
+    letter-spacing: -3px;
+}
+
+.hero h2 {
+    color: var(--green);
+    margin: 0;
+    font-size: 25px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    background: var(--green);
+    color: #07140c;
+}
+
+.btn.secondary {
+    background: var(--panel);
+    border: 1px solid #ffffff25;
+    color: var(--text);
+}
+
+section {
+    max-width: 1050px;
+    margin: auto;
+    padding: 55px 22px;
+}
+
+h2.section-title {
+    color: var(--green);
+    font-size: 30px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #ffffff12;
+    padding: 22px;
+    border-radius: 15px;
+}
+
+.card h3 {
+    color: var(--green);
+    margin-top: 0;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+pre {
+    overflow-x: auto;
+    background: #050907;
+    border: 1px solid #39e88733;
+    border-radius: 12px;
+    padding: 22px;
+    color: var(--green);
+    font-size: 15px;
+}
+
+a {
+    transition: 0.2s;
+}
+
+.lang {
+    background: #101b14;
+    border-radius: 15px;
+    padding: 28px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px 15px;
+    border-top: 1px solid #ffffff15;
+}
+
+footer a {
+    color: var(--green);
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 12px 5%;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Mini</div>
+    <nav>
+        <a href="#features">Features</a>
+        <a href="#example">Example</a>
+        <a href="#persian">فارسی</a>
+    </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <span class="version">Version 5.0.0</span>
+
+    <h1>Mini</h1>
+    <h2>A simple language. Powerful possibilities.</h2>
+
+    <p>
+        A lightweight, beginner-friendly interpreted
+        programming language written in C++.
+    </p>
+
+    <div class="buttons">
+        <a class="btn"
+           href="https://github.com/hirad31/Mini">
+           View on GitHub
+        </a>
+
+        <a class="btn secondary"
+           href="https://github.com/hirad31/Mini/blob/main/README.md">
+           Documentation
+        </a>
+    </div>
+</section>
+
+<section id="features">
+    <h2 class="section-title">Why Mini?</h2>
+
+    <div class="features">
+        <div class="card">
+            <h3>Easy to Learn</h3>
+            <p>Simple syntax designed for beginners.</p>
+        </div>
+
+        <div class="card">
+            <h3>Powerful</h3>
+            <p>Functions, classes, arrays and more.</p>
+        </div>
+
+        <div class="card">
+            <h3>C++ Plugins</h3>
+            <p>Extend Mini with native C++ plugins.</p>
+        </div>
+
+        <div class="card">
+            <h3>Cross Platform</h3>
+            <p>Build workflows for Windows, Linux and macOS.</p>
+        </div>
+    </div>
+</section>
+
+<section id="example">
+    <h2 class="section-title">Hello World</h2>
+
+    <div class="card">
+        <pre><code>name = "Mini"
+
+println "Hello" name
+
+repeat 3 times
+    println "Welcome!"
+endrepeat</code></pre>
+    </div>
+</section>
+
+<section id="persian" dir="rtl">
+    <div class="lang">
+        <h2 class="section-title">زبان برنامه‌نویسی Mini</h2>
+
+        <p>
+            Mini یک زبان برنامه‌نویسی تفسیری سبک و
+            مناسب مبتدیان است که با C++ ساخته شده است.
+        </p>
+
+        <p>
+            هدف آن آسان کردن برنامه‌نویسی و فراهم کردن
+            امکاناتی برای ساخت اسکریپت، ابزار و برنامه‌های کوچک است.
+        </p>
+
+        <p>
+            این پروژه توسط یک توسعه‌دهنده ایرانی ساخته شده است. 🇮🇷
+        </p>
+
+        <a class="btn"
+           href="https://github.com/hirad31/Mini">
+           مشاهده پروژه در GitHub
+        </a>
+    </div>
+</section>
+</main>
+
+<footer>
+    Mini Language 5.0.0<br>
+    Made with ❤️ in C++ by an Iranian developer 🇮🇷
+    <br>
+    <a href="https://github.com/hirad31/Mini">
+        GitHub Repository
+    </a>
+</footer>
+
+</body>
+</html>
