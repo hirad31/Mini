@@ -1,44 +1,76 @@
-# Mini
+# Mini Language 5.0.0
 
 [English](#english) | [فارسی](#فارسی)
+
+**A simple language. Powerful possibilities.**
 
 ---
 
 ## English
 
-**Mini** is a simple, beginner-friendly interpreted programming language written in C++.
+**Mini** is a lightweight, beginner-friendly, interpreted programming language written in C++.
 
-The goal of Mini is to make programming easy to learn while still providing enough features to create games, automation scripts, utilities, and small applications.
+Mini is designed to make programming easier to learn while offering powerful features for creating scripts, utilities, automation tools, and small applications.
 
-Mini focuses on **readability, simplicity, and fun**.
+Mini focuses on:
 
-> **🇮🇷 Made by an Iranian developer**
+- Readability
+- Simplicity
+- Beginner-friendly syntax
+- Extensibility
+- Cross-platform development
+
+**🇮🇷 Made by an Iranian developer.**
 
 ---
 
-## Important Note
+## What's New in 5.0.0
 
-**Mini is still in early development.**  
-Some features, commands, or examples shown in this documentation may not work correctly or may not be fully implemented yet.
+Mini 5.0.0 introduces several improvements and new features:
 
-The language is continuously improving, and future updates will fix bugs, improve stability, and complete missing features.
-
-Thank you for understanding and supporting Mini!
+- Improved nested `if`, `while`, `for`, and `repeat` blocks.
+- Support for both keyword-based and brace-delimited control-flow blocks.
+- Improved nested function and control-flow handling.
+- Fixed `stop` behavior inside active loops.
+- Improved keyboard waiting and input handling.
+- Added POSIX keyboard polling support.
+- Improved command parsing and quoted arguments.
+- Fixed inline color handling in `println`.
+- Added a restricted Developer Mode.
+- Added native C++ plugin support.
+- Added `devc` and `devp` plugin compilation commands.
+- Added `.miniplugin` native plugin binaries.
+- Added `.minih` plugin header support.
+- Added a plugin API (ABI v1).
+- Improved built-in help and documentation.
+- Added Linux, macOS, and Windows build workflows.
 
 ---
 
 ## Features
 
-### Input
+### 1. Variables
+
+```mini
+name = "Mini"
+age = 5
+
+println name
+println age
+```
+
+### 2. Input
 
 ```mini
 name = input "Enter your name: "
 println "Hello" name
 ```
 
-### Conditions
+### 3. Conditions
 
 ```mini
+x = 10
+
 if x > 5
     println "Big"
 elif x == 5
@@ -48,18 +80,20 @@ else
 endif
 ```
 
-### Loops
+### 4. Loops
 
-#### While Loop
+**While Loop**
 
 ```mini
-while x < 10
+x = 0
+
+while x < 5
     println x
     inc x
 endwhile
 ```
 
-#### Repeat Loop
+**Repeat Loop**
 
 ```mini
 repeat 3 times
@@ -67,7 +101,9 @@ repeat 3 times
 endrepeat
 ```
 
-### Functions
+Mini supports nested control-flow blocks.
+
+### 5. Functions
 
 ```mini
 func hello(name)
@@ -77,7 +113,7 @@ endfunc
 call hello("Mini")
 ```
 
-Functions can also return values:
+Functions can return values:
 
 ```mini
 func add(a,b)
@@ -87,7 +123,7 @@ endfunc
 println call add(5,7)
 ```
 
-### Arrays
+### 6. Arrays
 
 ```mini
 numbers = [10,20,30]
@@ -97,7 +133,7 @@ println numbers[1]
 println numbers[2]
 ```
 
-### Math Operations
+### 7. Math Operations
 
 ```mini
 println 2+3*4
@@ -106,7 +142,7 @@ println 2^8
 println 25^0.5
 ```
 
-### File Operations
+### 8. File Operations
 
 ```mini
 file_write "save.txt" "Hello"
@@ -114,63 +150,345 @@ file_write "save.txt" "Hello"
 println file_read "save.txt"
 ```
 
+Mini also provides additional file and string utilities.
+
+### 9. Error Handling
+
+Mini supports `try` and `catch` for handling runtime errors.
+
+### 10. Modern Language Features
+
+Mini includes features such as:
+
+- Classes and inheritance
+- Arrow functions
+- Dictionaries and objects
+- F-strings
+- Multi-line strings
+- Optional chaining
+- Null coalescing
+- Spread operator
+- Range operator
+- Switch/case
+- Collection functions such as `map`, `filter`, `reduce`, and `find`
+
+### 11. Console Colors
+
+Mini supports inline terminal colors.
+
+```mini
+print "{:red:}Hello{:end:}"
+
+print {:light_green:}Welcome to Mini!{:end:}
+```
+
+Available color styles include normal, dark, light, bright, bold, dim, and underline.
+
+Use `--nocolor` to disable ANSI color output.
+
+### 12. Keyboard and Mouse Input
+
+Mini supports keyboard waiting and input polling.
+
+```mini
+wait key enter
+```
+
+Keyboard polling example:
+
+```mini
+while true
+    key_pressed "a"
+
+    if key_pressed
+        println "A is pressed!"
+    endif
+
+    sleep 10
+endwhile
+```
+
+Mouse input and position polling are also available.
+
 ---
 
-## Language Philosophy
+## Developer Mode & C++ Plugins
 
-Mini is designed to be:
+One of the important features introduced in Mini 5.0.0 is its native C++ plugin system.
+
+Mini allows developers to extend the language using native C++ code.
+
+### Enter Developer Mode
+
+Start Mini and type:
+
+```text
+dev
+```
+
+Developer Mode provides a restricted environment for plugin development.
+
+### Compile a Plugin
+
+```text
+devc :;: plugin_name :;:
+```
+
+Compile a plugin from an explicit source path:
+
+```text
+devp :;: plugin.mini :;:
+```
+
+You can also compile a plugin directly from the command line:
+
+```bash
+mini devp plugin.mini
+```
+
+### Plugin Files
+
+Mini 5.0.0 supports:
+
+- `.mini` — plugin source containers
+- `.miniplugin` — compiled native plugins
+- `.minih` — plugin header containers
+
+### Load a Plugin
+
+Inside a regular Mini program:
+
+```mini
+add :;: plugin_name :;:
+```
+
+Mini provides Plugin API v1 for registering commands, printing text, reading and modifying variables, and reporting errors.
+
+**Security note:** Native plugins run with the permissions of the Mini process. Only load plugins from trusted developers.
+
+---
+
+## Standalone Executables
+
+Mini can package a Mini source file together with an embedded interpreter.
+
+Example:
+
+```bash
+mini --compile game.mini game.exe
+```
+
+This creates a standalone executable containing the interpreter and the selected Mini source.
+
+The generated program extracts its embedded files into a temporary directory, executes the program, and cleans up the temporary files afterward.
+
+---
+
+## Build Requirements
+
+Building Mini from source requires:
+
+- A C++17-compatible compiler
+- CMake (optional, for CMake builds)
+
+Prebuilt Mini executables do not require a separate C++ compiler.
+
+### Linux (Ubuntu / Linux Mint / Debian)
+
+Install the compiler:
+
+```bash
+sudo apt update
+sudo apt install g++
+```
+
+Build Mini:
+
+```bash
+chmod +x build.sh
+./build.sh
+```
+
+Run:
+
+```bash
+./build/mini --version
+```
+
+### Windows
+
+Use a recent MinGW-w64 toolchain with C++17 support.
+
+Run:
+
+```bat
+build.bat
+```
+
+The executable will be created at:
+
+```text
+build\mini.exe
+```
+
+Run:
+
+```bat
+build\mini.exe --version
+```
+
+### Build Windows EXE from Linux
+
+You can also cross-compile Mini for Windows without using a Windows computer.
+
+On Ubuntu or Linux Mint:
+
+```bash
+sudo apt update
+sudo apt install g++-mingw-w64-x86-64
+```
+
+Then:
+
+```bash
+chmod +x build_windows.sh
+./build_windows.sh
+```
+
+The Windows executable will be generated in:
+
+```text
+build/windows/mini.exe
+```
+
+This method uses MinGW-w64 on Linux.
+
+### macOS
+
+Install Apple's command-line developer tools:
+
+```bash
+xcode-select --install
+```
+
+Then:
+
+```bash
+chmod +x build.sh
+./build.sh
+```
+
+### CMake
+
+Mini also supports CMake:
+
+```bash
+cmake -S . -B build-cmake
+cmake --build build-cmake --config Release
+```
+
+---
+
+## Running Mini
+
+Run a Mini program:
+
+```bash
+mini program.mini
+```
+
+Start the interactive console:
+
+```bash
+mini
+```
+
+Show help:
+
+```bash
+mini --help
+```
+
+Show version:
+
+```bash
+mini --version
+```
+
+Disable colors:
+
+```bash
+mini --nocolor program.mini
+```
+
+---
+
+## Platform Notes
+
+Mini supports platform-specific implementations for Windows, Linux, and macOS.
+
+Some features, especially terminal input, keyboard handling, native plugins, and shared libraries, may behave differently depending on the operating system.
+
+For the best terminal experience, use a modern terminal emulator with ANSI support.
+
+---
+
+## Project Philosophy
+
+Mini is not designed to replace C++, Python, Java, or other established programming languages.
+
+Its goal is to provide a simple and enjoyable programming experience while remaining powerful enough for useful projects.
+
+Mini aims to be:
 
 - Easy to learn
 - Easy to read
 - Lightweight
-- Fast
+- Extensible
 - Beginner-friendly
-- Great for learning programming
-
-Mini intentionally avoids unnecessary complexity.
+- Suitable for small and medium-sized projects
 
 ---
 
-## Requirements
+## Development Status
 
-- This program requires **C++17** or **C++14** to run
+Mini is actively being developed.
 
----
+Although version 5.0.0 includes many features and improvements, bugs may still exist.
 
-## Important Execution Note
+Bug reports, suggestions, and contributions are welcome!
 
-**You must run this program using a Terminal.**
+When reporting a problem, include:
 
-If you use **Windows Command Prompt (cmd.exe)**, the colors in the output may not display correctly and could break.
-
-**Please note:** Colors may also not display properly in **PowerShell**.
-
-For the best experience, use a modern terminal emulator that supports ANSI color codes.
-
-### Linux
-
-The Linux version may not behave the same as the Windows version.  
-On Linux, you can run Mini with:
-
-```bash
-./mini_linux
-```
-
-I tested it on Linux Mint; it may also work on your operating system.
+- Your operating system
+- Mini version
+- A small example that reproduces the problem
+- The complete error message, if available
 
 ---
 
-## Project Goals
+## Contributing
 
-Mini is not meant to compete with C++, Python, or Java.
+Contributions are welcome!
 
-Instead, it aims to be a **fun language** that is easy for beginners to understand while remaining powerful enough for real projects.
+You can help Mini by:
+
+- Reporting bugs
+- Improving documentation
+- Creating examples
+- Developing native plugins
+- Suggesting new features
+- Improving cross-platform compatibility
+
+Please open an issue before making large or incompatible changes.
 
 ---
 
 ## License
 
-MIT License
+Mini is distributed under the **MIT License**.
+
+See the `LICENSE` file for details.
 
 ---
 
@@ -178,41 +496,71 @@ Made with ❤️ in C++ by an Iranian developer 🇮🇷
 
 ---
 
-## فارسی
+# فارسی
 
-**Mini** یک زبان برنامه‌نویسی تفسیری ساده و مناسب برای مبتدیان است که با C++ نوشته شده است.
+**Mini** یک زبان برنامه‌نویسی تفسیری سبک و مناسب برای مبتدیان است که با C++ نوشته شده است.
 
-هدف Mini این است که یادگیری برنامه‌نویسی را آسان کند و در عین حال ویژگی‌های کافی برای ساخت بازی، اسکریپت‌های خودکارسازی، ابزارهای کاربردی و برنامه‌های کوچک را فراهم کند.
+هدف Mini آسان‌تر کردن یادگیری برنامه‌نویسی است؛ درحالی‌که امکانات کافی برای ساخت اسکریپت‌ها، ابزارهای کاربردی، برنامه‌های خودکارسازی و برنامه‌های کوچک را فراهم می‌کند.
 
-Mini روی **خوانایی، سادگی و لذت‌بخش بودن** تمرکز دارد.
+Mini روی موارد زیر تمرکز دارد:
 
-> **🇮🇷 ساخته‌شده توسط یک توسعه‌دهنده ایرانی**
+- خوانایی
+- سادگی
+- دستورات قابل فهم برای مبتدیان
+- قابلیت توسعه
+- برنامه‌نویسی چندسکویی
+
+**🇮🇷 ساخته‌شده توسط یک توسعه‌دهنده ایرانی.**
 
 ---
 
-## نکته مهم
+## ویژگی‌های جدید نسخه 5.0.0
 
-**Mini هنوز در مراحل اولیه توسعه است.**  
-برخی از ویژگی‌ها، دستورها یا مثال‌هایی که در این مستندات نشان داده شده‌اند ممکن است به‌درستی کار نکنند یا هنوز به‌طور کامل پیاده‌سازی نشده باشند.
+در نسخه 5.0.0 قابلیت‌ها و بهبودهای زیادی اضافه شده‌اند:
 
-این زبان به‌طور مداوم در حال بهبود است و به‌روزرسانی‌های آینده باگ‌ها را رفع می‌کنند، پایداری را بهبود می‌بخشند و ویژگی‌های ناقص را کامل می‌کنند.
-
-از درک و حمایت شما از Mini سپاسگزاریم!
+- بهبود حلقه‌ها و شرط‌های تو‌در‌تو شامل `if`، `while`، `for` و `repeat`.
+- پشتیبانی از بلوک‌های دستوری با پایان‌دهنده و بلوک‌های آکولادی.
+- بهبود مدیریت توابع و ساختارهای تو‌در‌تو.
+- اصلاح عملکرد دستور `stop` در حلقه‌های فعال.
+- بهبود انتظار برای ورودی صفحه‌کلید.
+- اضافه شدن پشتیبانی از بررسی ورودی صفحه‌کلید در Linux و سیستم‌های POSIX.
+- بهبود تجزیه دستورات و متن‌های نقل‌قول‌شده.
+- اصلاح نمایش و بازنشانی رنگ‌ها در `println`.
+- اضافه شدن Developer Mode.
+- اضافه شدن سیستم پلاگین‌های native با C++.
+- اضافه شدن دستورات `devc` و `devp`.
+- اضافه شدن فایل‌های باینری پلاگین با پسوند `.miniplugin`.
+- پشتیبانی از فایل‌های هدر `.minih`.
+- اضافه شدن Plugin API نسخه ۱.
+- بهبود راهنماها و مستندات داخلی.
+- اضافه شدن روش‌های ساخت برای Linux، macOS و Windows.
 
 ---
 
 ## ویژگی‌ها
 
-### ورودی
+### ۱. متغیرها
+
+```mini
+name = "Mini"
+age = 5
+
+println name
+println age
+```
+
+### ۲. ورودی
 
 ```mini
 name = input "Enter your name: "
 println "Hello" name
 ```
 
-### شرط‌ها
+### ۳. شرط‌ها
 
 ```mini
+x = 10
+
 if x > 5
     println "Big"
 elif x == 5
@@ -222,18 +570,20 @@ else
 endif
 ```
 
-### حلقه‌ها
+### ۴. حلقه‌ها
 
-#### حلقه While
+**حلقه While**
 
 ```mini
-while x < 10
+x = 0
+
+while x < 5
     println x
     inc x
 endwhile
 ```
 
-#### حلقه Repeat
+**حلقه Repeat**
 
 ```mini
 repeat 3 times
@@ -241,7 +591,9 @@ repeat 3 times
 endrepeat
 ```
 
-### توابع
+Mini از ساختارهای تو‌در‌تو نیز پشتیبانی می‌کند.
+
+### ۵. توابع
 
 ```mini
 func hello(name)
@@ -251,7 +603,7 @@ endfunc
 call hello("Mini")
 ```
 
-توابع همچنین می‌توانند مقدار برگردانند:
+توابع قابلیت بازگرداندن مقدار نیز دارند:
 
 ```mini
 func add(a,b)
@@ -261,7 +613,7 @@ endfunc
 println call add(5,7)
 ```
 
-### آرایه‌ها
+### ۶. آرایه‌ها
 
 ```mini
 numbers = [10,20,30]
@@ -271,7 +623,7 @@ println numbers[1]
 println numbers[2]
 ```
 
-### عملیات ریاضی
+### ۷. عملیات ریاضی
 
 ```mini
 println 2+3*4
@@ -280,7 +632,7 @@ println 2^8
 println 25^0.5
 ```
 
-### عملیات فایل
+### ۸. عملیات فایل
 
 ```mini
 file_write "save.txt" "Hello"
@@ -288,63 +640,345 @@ file_write "save.txt" "Hello"
 println file_read "save.txt"
 ```
 
----
+Mini همچنین ابزارهای دیگری برای کار با فایل‌ها و رشته‌ها دارد.
 
-## فلسفه زبان
+### ۹. مدیریت خطا
 
-Mini طوری طراحی شده است که:
+Mini از دستورات `try` و `catch` برای مدیریت خطاهای زمان اجرا پشتیبانی می‌کند.
 
-- یادگیری آن آسان باشد
-- خواندن آن آسان باشد
-- سبک باشد
-- سریع باشد
-- مناسب مبتدیان باشد
-- برای یادگیری برنامه‌نویسی عالی باشد
+### ۱۰. قابلیت‌های مدرن زبان
 
-Mini عمداً از پیچیدگی‌های غیرضروری پرهیز می‌کند.
+از جمله قابلیت‌های Mini:
 
----
+- کلاس‌ها و وراثت
+- توابع Arrow
+- دیکشنری‌ها و آبجکت‌ها
+- F-Strings
+- رشته‌های چندخطی
+- Optional Chaining
+- Null Coalescing
+- Spread Operator
+- Range Operator
+- Switch/Case
+- توابع مجموعه‌ای مانند `map`، `filter`، `reduce` و `find`
 
-## پیش‌نیازها
+### ۱۱. رنگ‌های ترمینال
 
-- این برنامه برای اجرا به **C++17** یا **C++14** نیاز دارد
+Mini از رنگ‌های درون‌خطی پشتیبانی می‌کند.
 
----
+```mini
+print "{:red:}Hello{:end:}"
 
-## نکته مهم اجرا
-
-**باید این برنامه را با یک ترمینال اجرا کنید.**
-
-اگر از **Windows Command Prompt (cmd.exe)** استفاده می‌کنید، رنگ‌ها در خروجی ممکن است به‌درستی نمایش داده نشوند و خراب شوند.
-
-**لطفاً توجه کنید:** رنگ‌ها ممکن است در **PowerShell** هم به‌درستی نمایش داده نشوند.
-
-برای بهترین تجربه، از یک ترمینال مدرن استفاده کنید که از کدهای رنگ ANSI پشتیبانی می‌کند.
-
-### لینوکس
-
-نسخه لینوکس ممکن است مانند نسخه ویندوز نباشد.  
-در لینوکس می‌توانید برنامه را با دستور زیر اجرا کنید:
-
-```bash
-./mini_linux
+print {:light_green:}Welcome to Mini!{:end:}
 ```
 
-من آن را روی Linux Mint تست کرده‌ام؛ ممکن است روی سیستم‌عامل شما هم اجرا شود.
+رنگ‌های مختلفی مانند معمولی، تیره، روشن، پررنگ، کم‌رنگ و زیرخط‌دار پشتیبانی می‌شوند.
+
+برای غیرفعال کردن رنگ‌ها از `--nocolor` استفاده کنید.
+
+### ۱۲. ورودی صفحه‌کلید و ماوس
+
+Mini از انتظار برای فشرده شدن کلید و بررسی ورودی‌ها پشتیبانی می‌کند.
+
+```mini
+wait key enter
+```
+
+مثال بررسی صفحه‌کلید:
+
+```mini
+while true
+    key_pressed "a"
+
+    if key_pressed
+        println "A is pressed!"
+    endif
+
+    sleep 10
+endwhile
+```
+
+بررسی ورودی ماوس و موقعیت آن نیز پشتیبانی می‌شود.
 
 ---
 
-## اهداف پروژه
+## Developer Mode و پلاگین‌های C++
 
-Mini قرار نیست با C++، Python یا Java رقابت کند.
+یکی از قابلیت‌های مهم نسخه 5.0.0، سیستم پلاگین native با استفاده از C++ است.
 
-در عوض، هدف آن یک **زبان سرگرم‌کننده** است که برای مبتدیان آسان باشد و در عین حال برای پروژه‌های واقعی به‌اندازه کافی قدرتمند باشد.
+توسعه‌دهندگان می‌توانند با نوشتن کد C++ قابلیت‌ها و دستورات جدیدی به Mini اضافه کنند.
+
+### ورود به Developer Mode
+
+ابتدا Mini را اجرا کرده و دستور زیر را وارد کنید:
+
+```text
+dev
+```
+
+Developer Mode محیطی محدودشده برای توسعه و ساخت پلاگین فراهم می‌کند.
+
+### ساخت پلاگین
+
+```text
+devc :;: plugin_name :;:
+```
+
+ساخت پلاگین با مسیر مشخص:
+
+```text
+devp :;: plugin.mini :;:
+```
+
+همچنین می‌توانید مستقیماً از خط فرمان پلاگین بسازید:
+
+```bash
+mini devp plugin.mini
+```
+
+### فایل‌های پلاگین
+
+Mini 5.0.0 از این فایل‌ها پشتیبانی می‌کند:
+
+- `.mini` — فایل منبع پلاگین
+- `.miniplugin` — پلاگین native کامپایل‌شده
+- `.minih` — فایل هدر پلاگین
+
+### بارگذاری پلاگین
+
+در یک برنامه عادی Mini:
+
+```mini
+add :;: plugin_name :;:
+```
+
+Mini دارای Plugin API نسخه ۱ است که امکان ثبت دستور، چاپ متن، خواندن و تغییر متغیرها و گزارش خطا را فراهم می‌کند.
+
+**نکته امنیتی:** پلاگین‌های native با مجوزهای خود برنامه Mini اجرا می‌شوند. فقط پلاگین‌هایی را بارگذاری کنید که به توسعه‌دهنده آن‌ها اعتماد دارید.
+
+---
+
+## ساخت فایل اجرایی مستقل
+
+Mini می‌تواند یک فایل Mini را به همراه نسخه‌ای از مفسر در یک فایل اجرایی مستقل بسته‌بندی کند.
+
+مثال:
+
+```bash
+mini --compile game.mini game.exe
+```
+
+فایل خروجی شامل مفسر و سورس برنامه Mini خواهد بود.
+
+برنامه فایل‌های داخلی خود را در یک پوشه موقت استخراج می‌کند، اجرا می‌کند و سپس فایل‌های موقت را پاک می‌کند.
+
+---
+
+## پیش‌نیازهای ساخت
+
+برای کامپایل Mini از سورس کد به موارد زیر نیاز دارید:
+
+- کامپایلر سازگار با C++17
+- CMake (اختیاری، برای ساخت با CMake)
+
+برای اجرای فایل‌های اجرایی از پیش ساخته‌شده، نیازی به نصب کامپایلر C++ ندارید.
+
+### لینوکس (Ubuntu / Linux Mint / Debian)
+
+نصب کامپایلر:
+
+```bash
+sudo apt update
+sudo apt install g++
+```
+
+ساخت Mini:
+
+```bash
+chmod +x build.sh
+./build.sh
+```
+
+اجرا:
+
+```bash
+./build/mini --version
+```
+
+### ویندوز
+
+از یک نسخه جدید MinGW-w64 با پشتیبانی از C++17 استفاده کنید.
+
+اجرا:
+
+```bat
+build.bat
+```
+
+فایل اجرایی در مسیر زیر ساخته می‌شود:
+
+```text
+build\mini.exe
+```
+
+برای اجرا:
+
+```bat
+build\mini.exe --version
+```
+
+### ساخت فایل EXE ویندوز از طریق لینوکس
+
+بدون نیاز به کامپیوتر ویندوزی نیز می‌توانید Mini را برای ویندوز کامپایل کنید.
+
+در Ubuntu یا Linux Mint:
+
+```bash
+sudo apt update
+sudo apt install g++-mingw-w64-x86-64
+```
+
+سپس:
+
+```bash
+chmod +x build_windows.sh
+./build_windows.sh
+```
+
+فایل اجرایی ویندوز در مسیر زیر ایجاد می‌شود:
+
+```text
+build/windows/mini.exe
+```
+
+این روش از MinGW-w64 نصب‌شده روی لینوکس استفاده می‌کند.
+
+### macOS
+
+ابزارهای توسعه خط فرمان Apple را نصب کنید:
+
+```bash
+xcode-select --install
+```
+
+سپس:
+
+```bash
+chmod +x build.sh
+./build.sh
+```
+
+### ساخت با CMake
+
+Mini از CMake نیز پشتیبانی می‌کند:
+
+```bash
+cmake -S . -B build-cmake
+cmake --build build-cmake --config Release
+```
+
+---
+
+## اجرای Mini
+
+اجرای برنامه:
+
+```bash
+mini program.mini
+```
+
+باز کردن محیط تعاملی:
+
+```bash
+mini
+```
+
+نمایش راهنما:
+
+```bash
+mini --help
+```
+
+نمایش نسخه:
+
+```bash
+mini --version
+```
+
+غیرفعال کردن رنگ‌ها:
+
+```bash
+mini --nocolor program.mini
+```
+
+---
+
+## نکات مربوط به سیستم‌عامل‌ها
+
+Mini برای Windows، Linux و macOS پیاده‌سازی‌های مخصوص هر سیستم‌عامل دارد.
+
+برخی قابلیت‌ها، به‌خصوص ورودی ترمینال، صفحه‌کلید، پلاگین‌های native و کتابخانه‌های اشتراکی، ممکن است بسته به سیستم‌عامل رفتار متفاوتی داشته باشند.
+
+برای بهترین تجربه از یک ترمینال مدرن با پشتیبانی ANSI استفاده کنید.
+
+---
+
+## فلسفه Mini
+
+Mini قرار نیست جایگزین C++، Python، Java یا زبان‌های برنامه‌نویسی شناخته‌شده دیگر شود.
+
+هدف آن فراهم کردن تجربه‌ای ساده و لذت‌بخش از برنامه‌نویسی است؛ در عین حال که امکانات کافی برای ساخت پروژه‌های کاربردی را ارائه می‌دهد.
+
+Mini می‌خواهد:
+
+- یادگیری آسانی داشته باشد.
+- خواندن و نوشتن آن آسان باشد.
+- سبک باشد.
+- قابلیت توسعه داشته باشد.
+- برای مبتدیان مناسب باشد.
+- برای پروژه‌های کوچک و متوسط کاربردی باشد.
+
+---
+
+## وضعیت توسعه
+
+Mini همچنان در حال توسعه است.
+
+با وجود امکانات و بهبودهای نسخه 5.0.0، ممکن است هنوز باگ‌هایی وجود داشته باشند.
+
+گزارش باگ‌ها، پیشنهادها و مشارکت در توسعه پروژه مورد استقبال قرار می‌گیرند!
+
+هنگام گزارش مشکل، موارد زیر را ذکر کنید:
+
+- سیستم‌عامل
+- نسخه Mini
+- یک مثال کوچک برای بازتولید مشکل
+- متن کامل خطا، در صورت وجود
+
+---
+
+## مشارکت در توسعه
+
+مشارکت دیگران در توسعه Mini آزاد و خوشایند است!
+
+شما می‌توانید با کارهای زیر به Mini کمک کنید:
+
+- گزارش باگ‌ها
+- بهبود مستندات
+- ساخت مثال‌های آموزشی
+- توسعه پلاگین‌های native
+- پیشنهاد قابلیت‌های جدید
+- بهبود سازگاری با سیستم‌عامل‌های مختلف
+
+برای تغییرات بزرگ یا ناسازگار، بهتر است ابتدا یک Issue ایجاد کنید.
 
 ---
 
 ## مجوز
 
-MIT License
+Mini تحت **MIT License** منتشر می‌شود.
+
+برای جزئیات بیشتر فایل `LICENSE` را مطالعه کنید.
 
 ---
 
